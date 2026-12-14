@@ -1,3 +1,4 @@
+import { Bookmark } from 'lucide-react';
 import { CATEGORIES } from '../../catalog/categories';
 import { METHODS } from '../../catalog/methods';
 import { Button } from '../../components/ui/Button';
@@ -11,7 +12,11 @@ export function MethodHeader() {
   const clearInputs = useMethodStore((s) => s.clearInputs);
   const currentInput = useMethodStore((s) => s.currentInput);
   const calculate = useMethodStore((s) => s.calculate);
+  const result = useMethodStore((s) => s.result);
+  const isStale = useMethodStore((s) => s.isStale);
   const addEntry = useHistoryStore((s) => s.addEntry);
+  const historyItems = useHistoryStore((s) => s.items);
+  const openInputDialog = useUIStore((s) => s.openInputDialog);
   const showToast = useUIStore((s) => s.showToast);
 
   const meta = METHODS.find((m) => m.id === currentMethodId) ?? METHODS[0]!;
@@ -25,9 +30,21 @@ export function MethodHeader() {
   const handleCalculate = () => {
     const result = calculate();
     if (result?.ok) {
-      addEntry(meta, currentInput, result);
-      showToast('Calculado y guardado en historial');
+      showToast('Cálculo completado');
     }
+  };
+
+  const handleSaveToHistory = () => {
+    const activeResult = result?.ok && !isStale ? result : calculate();
+    if (!activeResult?.ok) return;
+    openInputDialog(
+      'Guardar ejercicio en historial',
+      `Ejercicio ${historyItems.length + 1} - ${meta.short}`,
+      (name) => {
+        addEntry(meta, currentInput, activeResult, name);
+        showToast('Guardado en historial');
+      }
+    );
   };
 
   return (
@@ -46,6 +63,9 @@ export function MethodHeader() {
         <Button variant="primary" onClick={handleCalculate} className="h-11 px-5 text-sm">
           <span className="material-symbols-outlined">play_arrow</span>
           <span>CALCULAR</span>
+        </Button>
+        <Button onClick={handleSaveToHistory} aria-label="Guardar en historial" title="Guardar en historial" className="h-11 w-11 rounded-lg p-0">
+          <Bookmark size={22} strokeWidth={2.5} aria-hidden="true" />
         </Button>
         <Button size="sm" onClick={handleLoadExample}>
           <span className="material-symbols-outlined text-[16px]">science</span>

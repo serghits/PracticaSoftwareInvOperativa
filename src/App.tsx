@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { ExportBar } from './features/export/ExportBar';
 import { Header } from './features/header/Header';
 import { HistorySuite } from './features/history/HistorySuite';
 import { InputForm } from './features/input-form/InputForm';
@@ -35,11 +34,10 @@ export default function App() {
 
               <div className="exercise-content-grid grid grid-cols-1 lg:grid-cols-[40%_1fr] gap-6 items-start">
                 <InputForm />
-                <OutputColumn />
+                <OutputColumn captureRef={captureRef} />
               </div>
             </div>
 
-            <ExportBar captureRef={captureRef} />
           </div>
         </main>
       </div>
