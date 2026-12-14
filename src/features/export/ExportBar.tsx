@@ -38,6 +38,11 @@ export function ExportBar({ captureRef }: ExportBarProps) {
 
   return (
     <div className="flex flex-col md:flex-row flex-wrap gap-2.5 mt-4 no-export">
+      <Button onClick={() => window.print()} className="w-full md:w-auto">
+        <span className="material-symbols-outlined">print</span>
+        <span>Imprimir / guardar PDF</span>
+      </Button>
+
       <Button
         onClick={() => void downloadPdf(meta.short)}
         disabled={exporting !== null}

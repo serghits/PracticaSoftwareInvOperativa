@@ -13,14 +13,20 @@ Aplicación web modular en **Vite + React + TypeScript (strict)** que implementa
 
 ## Instalación y Comandos
 
+Antes de iniciar el servidor, copia `.env.example` a `.env.local` y configura `DATABASE_URL` con la URL de Neon. La URL se lee únicamente en el servidor y `.env.local` está excluido de Git. Al arrancar, el servidor crea la tabla `optigraf_history` si todavía no existe.
+
 ```bash
 npm install          # Instala dependencias
-npm run dev          # Inicia servidor local en http://localhost:3000
+npm run dev          # Inicia la interfaz en http://localhost:3002
+npm run dev:api      # En otro terminal, inicia API y PostgreSQL en puerto 3001
 npm run typecheck    # Ejecuta tsc --noEmit
 npm run lint         # Ejecuta eslint . --max-warnings=0
 npm run test         # Ejecuta la suite Vitest
 npm run build        # Compila bundle de producción en dist/
+npm run start        # Sirve dist/ y la API en producción
 ```
+
+El historial se sincroniza con PostgreSQL y conserva una copia local en el navegador. Cada navegador usa una sesión anónima propia; todavía no hay inicio de sesión ni sincronización entre dispositivos.
 
 ## Arquitectura y Estructura de Carpetas
 

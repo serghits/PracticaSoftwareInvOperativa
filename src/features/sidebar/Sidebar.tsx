@@ -28,7 +28,7 @@ export function Sidebar() {
   const handleSelectMethod = (id: number, catId: number) => {
     selectMethod(id);
     setCollapsedCats((prev) => ({ ...prev, [catId]: false }));
-    setSidebarOpen(false);
+    if (window.matchMedia?.('(max-width: 1023px)').matches) setSidebarOpen(false);
   };
 
   return (
@@ -42,7 +42,7 @@ export function Sidebar() {
       ) : null}
       <aside
         aria-label="Catálogo de 59 métodos"
-        className={`fixed top-[var(--header-h)] left-0 bottom-0 w-[var(--sidebar-w)] bg-surface-low border-r border-border overflow-y-auto z-40 px-2.5 pt-3 pb-6 transition-transform duration-200 ease-out lg:translate-x-0 ${
+        className={`fixed top-[var(--header-h)] left-0 bottom-0 w-[var(--sidebar-w)] bg-surface-low border-r border-border overflow-y-auto z-40 px-2.5 pt-3 pb-6 transition-transform duration-200 ease-out ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -65,8 +65,7 @@ export function Sidebar() {
             );
             if (query && catMethods.length === 0) return null;
 
-            const hasActive = catMethods.some((m) => m.id === currentMethodId);
-            const isCollapsed = !query && !hasActive && Boolean(collapsedCats[cat.id]);
+            const isCollapsed = !query && Boolean(collapsedCats[cat.id]);
 
             return (
               <div key={cat.id}>

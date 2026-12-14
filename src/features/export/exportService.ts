@@ -9,24 +9,56 @@ function formatStamp(): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}`;
 }
 
+function copyFormValues(source: HTMLElement, clone: HTMLElement): void {
+  const sourceControls = source.querySelectorAll('input, select, textarea');
+  const clonedControls = clone.querySelectorAll('input, select, textarea');
+
+  sourceControls.forEach((sourceControl, index) => {
+    const clonedControl = clonedControls[index];
+    if (!clonedControl) return;
+
+    if (sourceControl instanceof HTMLInputElement && clonedControl instanceof HTMLInputElement) {
+      clonedControl.value = sourceControl.value;
+      clonedControl.checked = sourceControl.checked;
+    } else if (
+      sourceControl instanceof HTMLSelectElement && clonedControl instanceof HTMLSelectElement
+    ) {
+      Array.from(sourceControl.options).forEach((option, optionIndex) => {
+        const clonedOption = clonedControl.options[optionIndex];
+        if (clonedOption) clonedOption.selected = option.selected;
+      });
+    } else if (
+      sourceControl instanceof HTMLTextAreaElement && clonedControl instanceof HTMLTextAreaElement
+    ) {
+      clonedControl.value = sourceControl.value;
+      clonedControl.textContent = sourceControl.value;
+    }
+  });
+}
+
 function buildClonedNode(sourceEl: HTMLElement, titleText: string): HTMLElement {
   const clone = sourceEl.cloneNode(true) as HTMLElement;
+  copyFormValues(sourceEl, clone);
   clone.querySelectorAll('.no-export').forEach((el) => el.remove());
+  clone.querySelectorAll('button').forEach((button) => button.remove());
+  clone.querySelectorAll('[hidden]').forEach((element) => element.removeAttribute('hidden'));
 
   const wrapper = document.createElement('div');
-  wrapper.style.backgroundColor = '#121318';
-  wrapper.style.color = '#E3E1E9';
+  wrapper.className = 'export-document';
+  wrapper.style.backgroundColor = '#ffffff';
+  wrapper.style.color = '#171717';
   wrapper.style.fontFamily = 'Lato, sans-serif';
-  wrapper.style.padding = '20px';
-  wrapper.style.width = '820px';
+  wrapper.style.padding = '24px';
+  wrapper.style.width = '690px';
+  wrapper.style.boxSizing = 'border-box';
 
   const header = document.createElement('div');
-  header.style.borderBottom = '1px solid #444651';
-  header.style.paddingBottom = '10px';
-  header.style.marginBottom = '16px';
+  header.style.borderBottom = '1px solid #d1d5db';
+  header.style.paddingBottom = '12px';
+  header.style.marginBottom = '20px';
   header.style.fontFamily = 'Archivo, sans-serif';
   header.style.fontSize = '13px';
-  header.style.color = '#B6C4FF';
+  header.style.color = '#334155';
   header.textContent = `OptiGraf Lab · ${titleText} · ${new Date().toLocaleDateString('es-ES')}`;
 
   wrapper.appendChild(header);
@@ -175,7 +207,7 @@ export async function exportElementToPdf(
         margin: 10,
         filename,
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, backgroundColor: '#121318' },
+        html2canvas: { scale: 2, backgroundColor: '#ffffff' },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
       })
       .from(target)
@@ -213,7 +245,7 @@ export async function exportElementToPng(
   }
 
   try {
-    const canvas = await html2canvas(target, { scale: 2, backgroundColor: '#121318' });
+    const canvas = await html2canvas(target, { scale: 2, backgroundColor: '#ffffff' });
     const link = document.createElement('a');
     link.download = filename;
     link.href = canvas.toDataURL('image/png');

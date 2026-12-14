@@ -22,6 +22,9 @@
     font-size: 14px;
     line-height: 1.5;
     min-height: 100vh;
+    min-height: 100svh;
+    max-width: 100%;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -53,6 +56,11 @@
   overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: 6px;
+}
+
+.modal-card {
+  max-height: calc(90vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  max-height: calc(90dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
 }
 
 table.io-table {
@@ -128,4 +136,372 @@ table.io-table tbody tr:nth-child(even) {
   background-color: rgba(245, 158, 11, 0.2) !important;
   color: var(--warning) !important;
   font-weight: 700;
+}
+
+.print-only {
+  display: none;
+}
+
+/* Layout adapts from wide monitors down to compact watch-sized viewports. */
+.app-main,
+.app-content,
+#ejercicio-completo,
+.exercise-content-grid,
+.exercise-content-grid > *,
+.method-copy,
+.method-actions {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-header {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.method-name {
+  overflow-wrap: anywhere;
+}
+
+.method-actions > button {
+  min-height: 40px;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  :root,
+  html.dark {
+    --sidebar-w: min(88vw, 280px);
+    --drawer-w: min(100vw, 400px);
+    --header-h: 56px;
+  }
+
+  .app-main {
+    padding: 0.75rem;
+  }
+
+  .method-heading {
+    align-items: stretch;
+    padding: 0.875rem;
+    gap: 0.75rem;
+  }
+
+  .method-name {
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+  }
+
+  .method-actions {
+    width: 100%;
+  }
+
+  .method-actions > button:first-child {
+    flex: 1 1 100%;
+  }
+
+  .method-actions > button:not(:first-child) {
+    flex: 1 1 auto;
+  }
+
+  .exercise-content-grid {
+    gap: 0.875rem;
+  }
+}
+
+@media (max-width: 360px) {
+  :root,
+  html.dark {
+    --header-h: 48px;
+    --sidebar-w: min(92vw, 280px);
+  }
+
+  .app-header {
+    gap: 0.35rem;
+    padding-left: max(0.35rem, env(safe-area-inset-left));
+    padding-right: max(0.35rem, env(safe-area-inset-right));
+  }
+
+  .app-header > div:first-child,
+  .app-header > div:last-child {
+    gap: 0.35rem;
+  }
+
+  .app-header button {
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  .brand-mark,
+  .app-header button > span:not(.material-symbols-outlined):not(.bg-accent) {
+    display: none;
+  }
+
+  .app-main {
+    padding: 0.5rem;
+  }
+
+  .modal-overlay {
+    padding: max(0.35rem, env(safe-area-inset-top)) max(0.35rem, env(safe-area-inset-right))
+      max(0.35rem, env(safe-area-inset-bottom)) max(0.35rem, env(safe-area-inset-left));
+  }
+
+  .modal-card > div {
+    padding: 0.75rem;
+  }
+
+  .method-heading {
+    padding: 0.65rem;
+  }
+
+  .method-description {
+    font-size: 0.8rem;
+  }
+
+  .method-actions > button {
+    white-space: normal;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .table-scroll {
+    font-size: 0.7rem;
+  }
+
+  table.io-table th,
+  table.io-table td {
+    padding: 0.3rem 0.4rem;
+  }
+}
+
+@media (max-width: 240px) {
+  .app-brand {
+    display: none;
+  }
+
+  .app-header {
+    justify-content: flex-end;
+  }
+
+  .app-header > div:first-child {
+    margin-right: auto;
+  }
+
+  .method-name {
+    font-size: 1rem;
+  }
+
+  .method-actions > button {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-height: 420px) and (orientation: landscape) {
+  :root,
+  html.dark {
+    --header-h: 44px;
+  }
+
+  .app-header button {
+    min-height: 34px;
+  }
+}
+
+@media (pointer: coarse) {
+  .app-header button,
+  .method-actions > button,
+  .table-scroll button {
+    min-height: 40px;
+  }
+}
+
+.export-document {
+  width: 690px;
+  max-width: 100%;
+  background: #fff;
+  color: #171717;
+}
+
+.export-document #ejercicio-completo,
+.export-document #ejercicio-completo * {
+  color: #171717 !important;
+}
+
+.export-document #ejercicio-completo,
+.export-document #ejercicio-completo .bg-base,
+.export-document #ejercicio-completo .bg-surface,
+.export-document #ejercicio-completo .bg-surface-low,
+.export-document #ejercicio-completo .bg-surface-high,
+.export-document #ejercicio-completo .bg-surface-highest {
+  background: #fff !important;
+}
+
+.export-document #ejercicio-completo section,
+.export-document #ejercicio-completo .border,
+.export-document #ejercicio-completo .border-border {
+  border-color: #cbd5e1 !important;
+}
+
+.export-document #ejercicio-completo .exercise-content-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+.export-document #ejercicio-completo [role='tabpanel'],
+.export-document #ejercicio-completo [role='tabpanel'][hidden],
+.export-document .print-only {
+  display: block !important;
+}
+
+.export-document #ejercicio-completo input,
+.export-document #ejercicio-completo select,
+.export-document #ejercicio-completo textarea {
+  border-color: #cbd5e1 !important;
+  background: #fff !important;
+  color: #111827 !important;
+  box-shadow: none !important;
+}
+
+.export-document #ejercicio-completo .table-scroll {
+  overflow: visible;
+}
+
+.export-document #ejercicio-completo .print-only svg {
+  width: 100%;
+  height: auto;
+}
+
+.export-document #ejercicio-completo section,
+.export-document #ejercicio-completo .print-only {
+  break-inside: auto;
+}
+
+.export-document #ejercicio-completo tr,
+.export-document #ejercicio-completo pre {
+  break-inside: avoid;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    min-height: auto;
+    background: #fff !important;
+    color: #111 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #ejercicio-completo,
+  #ejercicio-completo * {
+    visibility: visible !important;
+  }
+
+  #ejercicio-completo {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  #ejercicio-completo .no-export,
+  #ejercicio-completo button {
+    display: none !important;
+  }
+
+  #ejercicio-completo [role='tabpanel'],
+  #ejercicio-completo [role='tabpanel'][hidden] {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  #ejercicio-completo .exercise-content-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  #ejercicio-completo .print-only {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  #ejercicio-completo,
+  #ejercicio-completo .bg-base,
+  #ejercicio-completo .bg-surface,
+  #ejercicio-completo .bg-surface-low,
+  #ejercicio-completo .bg-surface-high,
+  #ejercicio-completo .bg-surface-highest {
+    background: #fff !important;
+  }
+
+  #ejercicio-completo input,
+  #ejercicio-completo select,
+  #ejercicio-completo textarea {
+    border-color: #cbd5e1 !important;
+    background: #fff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+  }
+
+  #ejercicio-completo .border,
+  #ejercicio-completo .border-border {
+    border-color: #cbd5e1 !important;
+  }
+
+  #ejercicio-completo table.io-table th {
+    background: #f1f5f9 !important;
+    color: #111827 !important;
+  }
+
+  #ejercicio-completo table.io-table td {
+    color: #111827 !important;
+  }
+
+  #ejercicio-completo .table-scroll {
+    overflow: visible;
+  }
+
+  #ejercicio-completo .print-only svg {
+    width: 100%;
+    height: auto;
+  }
+
+  #ejercicio-completo section,
+  #ejercicio-completo .bg-surface,
+  #ejercicio-completo .bg-surface-low,
+  #ejercicio-completo .bg-surface-high {
+    break-inside: auto;
+    box-shadow: none !important;
+  }
+
+  #ejercicio-completo .text-text-primary,
+  #ejercicio-completo .text-text-secondary,
+  #ejercicio-completo .text-primary-text {
+    color: #111 !important;
+  }
+
+  #ejercicio-completo table {
+    break-inside: auto;
+  }
+
+  #ejercicio-completo tr,
+  #ejercicio-completo pre {
+    break-inside: avoid;
+  }
 }

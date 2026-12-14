@@ -7,6 +7,7 @@ import type {
   SolverResult,
 } from '../domain/types/method.types';
 import { safeGetStorage, safeSetStorage } from '../hooks/useLocalStorage';
+import { historyApi } from '../services/historyApi';
 import { METHODS } from '../catalog/methods';
 import { CATEGORIES } from '../catalog/categories';
 
@@ -46,6 +47,7 @@ interface HistoryState {
   toggleCompareMode: () => void;
   toggleSelectCompare: (id: string) => 'added' | 'removed' | 'limit';
   clearCompareSelection: () => void;
+  syncWithDatabase: () => Promise<void>;
 }
 
 function formatNow(): string {
@@ -99,6 +101,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
     const next = [entry, ...current];
     persistHistory(next);
     set({ items: next });
+    void historyApi.save(entry);
     return entry;
   },
 
@@ -108,6 +111,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
     const next = get().items.map((item) => (item.id === id ? { ...item, nombre: trimmed } : item));
     persistHistory(next);
     set({ items: next });
+    void historyApi.rename(id, trimmed);
   },
 
   removeEntry: (id) => {
@@ -115,11 +119,13 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
     const nextSel = get().compareSelectedIds.filter((x) => x !== id);
     persistHistory(next);
     set({ items: next, compareSelectedIds: nextSel });
+    void historyApi.remove(id);
   },
 
   clearAll: () => {
     persistHistory([]);
     set({ items: [], compareSelectedIds: [], compareMode: false });
+    void historyApi.clear();
   },
 
   setSearchQuery: (searchQuery) => set({ searchQuery }),
@@ -143,6 +149,22 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
   },
 
   clearCompareSelection: () => set({ compareSelectedIds: [], compareMode: false }),
+
+  syncWithDatabase: async () => {
+    const remoteItems = await historyApi.list();
+    if (!remoteItems) return;
+
+    const initialRemoteIds = new Set(remoteItems.map((item) => item.id));
+    const localOnlyItems = get().items.filter((item) => !initialRemoteIds.has(item.id));
+    await Promise.all(localOnlyItems.map((item) => historyApi.save(item)));
+
+    const refreshedRemoteItems = (await historyApi.list()) ?? remoteItems;
+    const remoteIds = new Set(refreshedRemoteItems.map((item) => item.id));
+    const currentLocalOnly = get().items.filter((item) => !remoteIds.has(item.id));
+    const merged = [...refreshedRemoteItems, ...currentLocalOnly];
+    persistHistory(merged);
+    set({ items: merged });
+  },
 }));
 
 export function getHistoryFilterMethods(): readonly MethodMeta[] {

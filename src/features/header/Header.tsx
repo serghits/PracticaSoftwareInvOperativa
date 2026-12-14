@@ -24,22 +24,22 @@ export function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 h-[var(--header-h)] bg-surface-low border-b border-border z-50 flex items-center justify-between px-4 md:px-5 gap-3">
+    <header className="app-header fixed top-0 left-0 right-0 h-[var(--header-h)] bg-surface-low border-b border-border z-50 flex items-center justify-between px-4 md:px-5 gap-3">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          aria-label="Abrir menú de métodos"
-          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface-high border border-border text-text-primary hover:bg-surface-highest transition-colors cursor-pointer shrink-0"
+          aria-label={sidebarOpen ? 'Plegar menú de métodos' : 'Desplegar menú de métodos'}
+          className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface-high border border-border text-text-primary hover:bg-surface-highest transition-colors cursor-pointer shrink-0"
         >
-          <span className="material-symbols-outlined">menu</span>
+          <span className="material-symbols-outlined">{sidebarOpen ? 'menu_open' : 'menu'}</span>
         </button>
 
-        <div className="w-10 h-10 rounded-lg bg-accent text-white flex items-center justify-center shrink-0">
+        <div className="brand-mark w-10 h-10 rounded-lg bg-accent text-white flex items-center justify-center shrink-0">
           <span className="material-symbols-outlined">functions</span>
         </div>
 
-        <div className="flex flex-col min-w-0">
+        <div className="app-brand flex flex-col min-w-0">
           <span className="font-display font-bold text-[17px] leading-tight text-text-primary truncate">
             OptiGraf Lab
           </span>

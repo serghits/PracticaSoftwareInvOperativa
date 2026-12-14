@@ -1,10 +1,7 @@
 import { METHODS } from '../../catalog/methods';
-import { Button } from '../../components/ui/Button';
 import { ErrorBox } from '../../components/ui/ErrorBox';
 import { useLiveDiagramPreview } from '../../hooks/useLiveDiagramPreview';
-import { useHistoryStore } from '../../store/useHistoryStore';
 import { useMethodStore } from '../../store/useMethodStore';
-import { useUIStore } from '../../store/useUIStore';
 import { FormRouter } from './FormRouter';
 
 export function InputForm() {
@@ -12,21 +9,9 @@ export function InputForm() {
   const currentInput = useMethodStore((s) => s.currentInput);
   const validationError = useMethodStore((s) => s.validationError);
   const invalidKeys = useMethodStore((s) => s.invalidKeys);
-  const calculate = useMethodStore((s) => s.calculate);
-  const addEntry = useHistoryStore((s) => s.addEntry);
-  const showToast = useUIStore((s) => s.showToast);
-
   useLiveDiagramPreview();
 
   const meta = METHODS.find((m) => m.id === currentMethodId) ?? METHODS[0]!;
-
-  const handleCalculate = () => {
-    const res = calculate();
-    if (res && res.ok) {
-      addEntry(meta, currentInput, res);
-      showToast('Calculado y guardado en historial');
-    }
-  };
 
   return (
     <section id="zonaB" className="bg-surface border border-border rounded-lg p-[18px]">
@@ -39,14 +24,6 @@ export function InputForm() {
 
       <ErrorBox message={validationError} />
 
-      <Button
-        variant="primary"
-        onClick={handleCalculate}
-        className="w-full h-11 text-sm no-export"
-      >
-        <span className="material-symbols-outlined">play_arrow</span>
-        <span>CALCULAR</span>
-      </Button>
     </section>
   );
 }

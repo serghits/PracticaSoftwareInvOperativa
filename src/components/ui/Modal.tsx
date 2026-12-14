@@ -59,7 +59,7 @@ export function Modal({ open, onClose, title, size = 'lg', footer, children }: M
 
   return (
     <div
-      className="fixed inset-0 bg-black/75 z-[80] flex items-center justify-center p-4"
+      className="modal-overlay fixed inset-0 bg-black/75 z-[80] flex items-center justify-center p-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -68,7 +68,7 @@ export function Modal({ open, onClose, title, size = 'lg', footer, children }: M
         ref={cardRef}
         role="dialog"
         aria-modal="true"
-        className={`bg-surface border border-border rounded-xl w-full max-h-[90vh] flex flex-col overflow-hidden ${
+        className={`modal-card bg-surface border border-border rounded-xl w-full max-h-[90vh] flex flex-col overflow-hidden ${
           size === 'sm' ? 'max-w-[440px]' : 'max-w-[1120px]'
         }`}
       >

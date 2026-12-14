@@ -25,9 +25,13 @@ interface UIState {
 }
 
 let toastTimer: number | undefined;
+const initialSidebarOpen =
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(min-width: 1024px)').matches;
 
 export const useUIStore = create<UIState>((set) => ({
-  sidebarOpen: false,
+  sidebarOpen: initialSidebarOpen,
   historyDrawerOpen: false,
   compareModalOpen: false,
   dialog: null,
