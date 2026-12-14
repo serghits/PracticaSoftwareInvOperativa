@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+@import './styles/fonts.css';
+
+@config '../tailwind.config.ts';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-base);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-highest);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border);
+  }
+}
+
+.input-invalid {
+  border-color: var(--error) !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35) !important;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+table.io-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+table.io-table th {
+  background: var(--surface-high);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+table.io-table th:last-child {
+  border-right: none;
+}
+
+table.io-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+table.io-table td:last-child {
+  border-right: none;
+}
+
+table.io-table tr:last-child td {
+  border-bottom: none;
+}
+
+table.io-table tbody tr:nth-child(odd) {
+  background: var(--surface-low);
+}
+
+table.io-table tbody tr:nth-child(even) {
+  background: var(--surface);
+}
+
+.cell-pivot-row {
+  background-color: rgba(0, 83, 219, 0.16) !important;
+}
+
+.cell-pivot-col {
+  background-color: rgba(0, 83, 219, 0.16) !important;
+}
+
+.cell-pivot-elem {
+  background-color: rgba(0, 83, 219, 0.42) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  outline: 1px solid var(--primary-text);
+}
+
+.cell-optimal {
+  background-color: var(--success-bg) !important;
+  color: var(--success) !important;
+  font-weight: 700;
+  outline: 1px solid var(--success-border);
+}
+
+.cell-updated {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+  color: var(--warning) !important;
+  font-weight: 700;
+}

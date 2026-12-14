@@ -1,0 +1,6 @@
+{
+  "name": "OptiGraf Lab — Calculadora de Investigación Operativa",
+  "description": "Calculadora modular de Investigación Operativa con 59 métodos numéricos, diagramas SVG interactivos, procedimiento paso a paso, historial persistente y exportación PDF/PNG.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

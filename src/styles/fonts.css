@@ -1,0 +1,24 @@
+:root {
+  --font-display: 'Archivo', sans-serif;
+  --font-body: 'Lato', sans-serif;
+  --font-mono: 'Spline Sans Mono', monospace;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-size: 20px;
+  user-select: none;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,4800 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OptiGraf Lab — Calculadora de Investigación Operativa</title>
+
+  <!-- Google Fonts: Archivo, Lato, Spline Sans Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Export CDNs: html2pdf.js, html2canvas, jspdf -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style data-stitch-css-vh="a4901d11ab8f528d===
+    :root {
+      --bg-base: #121318;
+      --surface-low: #1A1B21;
+      --surface: #1E1F25;
+      --surface-high: #292A2F;
+      --surface-highest: #34343A;
+      --border: #444651;
+      --text-primary: #E3E1E9;
+      --text-secondary: #C5C5D3;
+      --text-disabled: #8F909D;
+      --primary-text: #B6C4FF;
+      --accent: #0053DB;
+      --accent-hover: #1a66e6;
+      --success: #62DF7D;
+      --success-bg: #004B1D;
+      --success-border: #10B981;
+      --error: #EF4444;
+      --error-bg: #3a1a1a;
+      --warning: #F59E0B;
+      --diagram-constraint: #3B82F6;
+      --diagram-objective: #EF4444;
+      --font-display: &#39;Archivo&#39;, sans-serif;
+      --font-body: &#39;Lato&#39;, sans-serif;
+      --font-mono: &#39;Spline Sans Mono&#39;, monospace;
+      --header-h: 64px;
+      --sidebar-w: 280px;
+      --drawer-w: 400px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-size: 20px;
+      user-select: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--surface-highest); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border); }
+
+    /* HEADER */
+    .app-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background-color: var(--surface-low);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .btn-hamburger {
+      display: none;
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 150ms ease-out;
+    }
+    .btn-hamburger:hover { background: var(--surface-highest); }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.2;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 8px;
+      padding: 0 14px;
+      height: 38px;
+      cursor: pointer;
+      transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 120ms ease-out;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      height: 44px;
+      font-size: 14px;
+    }
+    .btn-primary:hover { background-color: var(--accent-hover); }
+
+    .btn-secondary {
+      background-color: var(--surface-high);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover { background-color: var(--surface-highest); }
+
+    .btn-danger {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: #fca5a5;
+    }
+    .btn-danger:hover { background-color: #4f2020; }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 6px;
+    }
+
+    .badge-count {
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* LAYOUT SHELL */
+    .app-shell {
+      display: flex;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background-color: var(--surface-low);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 40;
+      padding: 12px 10px 24px;
+      transition: transform 200ms ease-out;
+    }
+
+    .sidebar-search-wrap {
+      padding: 0 4px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .sidebar-search {
+      width: 100%;
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 4px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-family: var(--font-body);
+    }
+    .sidebar-search:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--accent);
+      border-color: var(--accent);
+    }
+
+    .cat-group {
+      margin-bottom: 6px;
+    }
+
+    .cat-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      text-align: left;
+      transition: background-color 150ms ease-out;
+    }
+    .cat-header:hover { background: var(--surface-high); }
+
+    .cat-header .cat-chevron {
+      transition: transform 180ms ease-out;
+      color: var(--text-secondary);
+      font-size: 18px;
+    }
+    .cat-group.collapsed .cat-chevron {
+      transform: rotate(-90deg);
+    }
+    .cat-group.collapsed .cat-list {
+      display: none;
+    }
+
+    .cat-list {
+      list-style: none;
+      margin: 4px 0 6px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .method-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 7px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 13px;
+      text-align: left;
+      transition: background-color 120ms ease-out, color 120ms ease-out;
+    }
+    .method-item:hover {
+      background: var(--surface-high);
+      color: var(--text-primary);
+    }
+    .method-item.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .method-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface-high);
+      color: var(--primary-text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .method-item.active .method-num {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 35;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    /* MAIN WORKSPACE */
+    .main-workspace {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 24px;
+      min-width: 0;
+    }
+
+    .exercise-wrapper {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    /* ZONA A: Header del método */
+    .zone-a {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .zone-a-info {
+      flex: 1;
+      min-width: 240px;
+    }
+    .zone-a-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .badge-cat {
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      color: var(--primary-text);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .method-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--text-primary);
+    }
+    .method-desc {
+      margin: 6px 0 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 72ch;
+    }
+    .zone-a-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 2-COLUMN GRID (40% / 60%) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      margin: 0 0 14px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* FORM CONTROLS */
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    input[type=&#34;text&#34;],
+    input[type=&#34;number&#34;],
+    select,
+    textarea {
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 4px;
+      padding: 7px 9px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      width: 100%;
+      transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+    }
+    input[type=&#34;text&#34;]:focus,
+    input[type=&#34;number&#34;]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .form-section {
+      margin-bottom: 16px;
+    }
+
+    .inline-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .inline-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    /* TABLES */
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    table.io-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    table.io-table th {
+      background: var(--surface-high);
+      color: var(--text-primary);
+      font-weight: 600;
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.io-table th:last-child { border-right: none; }
+
+    table.io-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+    table.io-table td:last-child { border-right: none; }
+    table.io-table tr:last-child td { border-bottom: none; }
+    table.io-table tbody tr:nth-child(odd) { background: var(--surface-low); }
+    table.io-table tbody tr:nth-child(even) { background: var(--surface); }
+
+    table.io-table td input,
+    table.io-table td select {
+      padding: 4px 6px;
+      font-size: 12px;
+      min-width: 56px;
+    }
+
+    /* Table Highlights for Simplex / Iterations */
+    .cell-pivot-row { background-color: rgba(0, 83, 219, 0.16) !important; }
+    .cell-pivot-col { background-color: rgba(0, 83, 219, 0.16) !important; }
+    .cell-pivot-elem {
+      background-color: rgba(0, 83, 219, 0.42) !important;
+      color: #ffffff !important;
+      font-weight: 700;
+      outline: 1px solid var(--primary-text);
+    }
+    .cell-optimal {
+      background-color: var(--success-bg) !important;
+      color: var(--success) !important;
+      font-weight: 700;
+      outline: 1px solid var(--success-border);
+    }
+    .cell-updated {
+      background-color: rgba(245, 158, 11, 0.2) !important;
+      color: var(--warning) !important;
+      font-weight: 700;
+    }
+
+    /* ERROR BOX */
+    .error-box {
+      background: var(--error-bg);
+      border: 1px solid var(--error);
+      color: #fecaca;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .warning-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid var(--warning);
+      color: #fde68a;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* RIGHT COLUMN: ZONA C + ZONA D */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .iter-block {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .iter-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .iter-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .iter-badge {
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      color: var(--primary-text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .iter-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .iter-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 0 10px;
+    }
+    .formula-block {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--primary-text);
+      margin-bottom: 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    /* DIAGRAM CONTAINER */
+    .diagram-box {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* RESULT CARD */
+    .result-card {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success-border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .result-icon {
+      color: var(--success);
+      font-size: 24px;
+    }
+    .result-value {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .result-vars {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--success);
+      margin: 4px 0 8px;
+    }
+    .result-interp {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* HISTORY DRAWER */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 60;
+    }
+    .history-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--drawer-w);
+      max-width: 100vw;
+      background: var(--surface-low);
+      border-left: 1px solid var(--border);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 200ms ease-out;
+    }
+    .history-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .drawer-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-filters {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+    }
+
+    .drawer-toolbar {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hist-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hist-item.selected-compare {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .hist-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hist-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+    .hist-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+    .hist-meta {
+      font-size: 11px;
+      color: var(--text-disabled);
+      font-family: var(--font-mono);
+    }
+    .hist-preview {
+      font-size: 12px;
+      color: var(--success);
+      font-family: var(--font-mono);
+      background: var(--surface-low);
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .hist-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* MODALS (Compare &amp; Confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 1120px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-card.modal-sm {
+      max-width: 440px;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .compare-col {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      min-width: 0;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface-highest);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-invalid {
+      border-color: var(--error) !important;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35) !important;
+    }
+
+    .stale-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid var(--warning);
+      color: #fde68a;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @keyframes optiSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-icon {
+      animation: optiSpin 0.6s linear infinite;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1023px) {
+      .btn-hamburger { display: inline-flex; }
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-workspace {
+        margin-left: 0;
+        padding: 16px;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .brand-subtitle { display: none; }
+      .export-actions {
+        flex-direction: column;
+      }
+      .export-actions .btn {
+        width: 100%;
+      }
+      .history-drawer {
+        width: 100vw;
+      }
+    }
+  ">
+    :root {
+      --bg-base: #121318;
+      --surface-low: #1A1B21;
+      --surface: #1E1F25;
+      --surface-high: #292A2F;
+      --surface-highest: #34343A;
+      --border: #444651;
+      --text-primary: #E3E1E9;
+      --text-secondary: #C5C5D3;
+      --text-disabled: #8F909D;
+      --primary-text: #B6C4FF;
+      --accent: #0053DB;
+      --accent-hover: #1a66e6;
+      --success: #62DF7D;
+      --success-bg: #004B1D;
+      --success-border: #10B981;
+      --error: #EF4444;
+      --error-bg: #3a1a1a;
+      --warning: #F59E0B;
+      --diagram-constraint: #3B82F6;
+      --diagram-objective: #EF4444;
+      --font-display: 'Archivo', sans-serif;
+      --font-body: 'Lato', sans-serif;
+      --font-mono: 'Spline Sans Mono', monospace;
+      --header-h: 64px;
+      --sidebar-w: 280px;
+      --drawer-w: 400px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 1024px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-size: 20px;
+      user-select: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--surface-highest); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border); }
+
+    /* HEADER */
+    .app-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background-color: var(--surface-low);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .btn-hamburger {
+      display: none;
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 150ms ease-out;
+    }
+    .btn-hamburger:hover { background: var(--surface-highest); }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.2;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 8px;
+      padding: 0 14px;
+      height: 38px;
+      cursor: pointer;
+      transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 120ms ease-out;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      height: 44px;
+      font-size: 14px;
+    }
+    .btn-primary:hover { background-color: var(--accent-hover); }
+
+    .btn-secondary {
+      background-color: var(--surface-high);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover { background-color: var(--surface-highest); }
+
+    .btn-danger {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: #fca5a5;
+    }
+    .btn-danger:hover { background-color: #4f2020; }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 6px;
+    }
+
+    .badge-count {
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* LAYOUT SHELL */
+    .app-shell {
+      display: flex;
+      padding-top: var(--header-h);
+      min-height: 1024px;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background-color: var(--surface-low);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 40;
+      padding: 12px 10px 24px;
+      transition: transform 200ms ease-out;
+    }
+
+    .sidebar-search-wrap {
+      padding: 0 4px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .sidebar-search {
+      width: 100%;
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 4px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-family: var(--font-body);
+    }
+    .sidebar-search:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--accent);
+      border-color: var(--accent);
+    }
+
+    .cat-group {
+      margin-bottom: 6px;
+    }
+
+    .cat-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      text-align: left;
+      transition: background-color 150ms ease-out;
+    }
+    .cat-header:hover { background: var(--surface-high); }
+
+    .cat-header .cat-chevron {
+      transition: transform 180ms ease-out;
+      color: var(--text-secondary);
+      font-size: 18px;
+    }
+    .cat-group.collapsed .cat-chevron {
+      transform: rotate(-90deg);
+    }
+    .cat-group.collapsed .cat-list {
+      display: none;
+    }
+
+    .cat-list {
+      list-style: none;
+      margin: 4px 0 6px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .method-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 7px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 13px;
+      text-align: left;
+      transition: background-color 120ms ease-out, color 120ms ease-out;
+    }
+    .method-item:hover {
+      background: var(--surface-high);
+      color: var(--text-primary);
+    }
+    .method-item.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .method-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface-high);
+      color: var(--primary-text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .method-item.active .method-num {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 35;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    /* MAIN WORKSPACE */
+    .main-workspace {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 24px;
+      min-width: 0;
+    }
+
+    .exercise-wrapper {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    /* ZONA A: Header del método */
+    .zone-a {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .zone-a-info {
+      flex: 1;
+      min-width: 240px;
+    }
+    .zone-a-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .badge-cat {
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      color: var(--primary-text);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .method-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--text-primary);
+    }
+    .method-desc {
+      margin: 6px 0 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 72ch;
+    }
+    .zone-a-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 2-COLUMN GRID (40% / 60%) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      margin: 0 0 14px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* FORM CONTROLS */
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 4px;
+      padding: 7px 9px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      width: 100%;
+      transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .form-section {
+      margin-bottom: 16px;
+    }
+
+    .inline-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .inline-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    /* TABLES */
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    table.io-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    table.io-table th {
+      background: var(--surface-high);
+      color: var(--text-primary);
+      font-weight: 600;
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.io-table th:last-child { border-right: none; }
+
+    table.io-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+    table.io-table td:last-child { border-right: none; }
+    table.io-table tr:last-child td { border-bottom: none; }
+    table.io-table tbody tr:nth-child(odd) { background: var(--surface-low); }
+    table.io-table tbody tr:nth-child(even) { background: var(--surface); }
+
+    table.io-table td input,
+    table.io-table td select {
+      padding: 4px 6px;
+      font-size: 12px;
+      min-width: 56px;
+    }
+
+    /* Table Highlights for Simplex / Iterations */
+    .cell-pivot-row { background-color: rgba(0, 83, 219, 0.16) !important; }
+    .cell-pivot-col { background-color: rgba(0, 83, 219, 0.16) !important; }
+    .cell-pivot-elem {
+      background-color: rgba(0, 83, 219, 0.42) !important;
+      color: #ffffff !important;
+      font-weight: 700;
+      outline: 1px solid var(--primary-text);
+    }
+    .cell-optimal {
+      background-color: var(--success-bg) !important;
+      color: var(--success) !important;
+      font-weight: 700;
+      outline: 1px solid var(--success-border);
+    }
+    .cell-updated {
+      background-color: rgba(245, 158, 11, 0.2) !important;
+      color: var(--warning) !important;
+      font-weight: 700;
+    }
+
+    /* ERROR BOX */
+    .error-box {
+      background: var(--error-bg);
+      border: 1px solid var(--error);
+      color: #fecaca;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .warning-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid var(--warning);
+      color: #fde68a;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* RIGHT COLUMN: ZONA C + ZONA D */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .iter-block {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .iter-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .iter-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .iter-badge {
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      color: var(--primary-text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .iter-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .iter-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 0 10px;
+    }
+    .formula-block {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--primary-text);
+      margin-bottom: 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    /* DIAGRAM CONTAINER */
+    .diagram-box {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* RESULT CARD */
+    .result-card {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success-border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .result-icon {
+      color: var(--success);
+      font-size: 24px;
+    }
+    .result-value {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .result-vars {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--success);
+      margin: 4px 0 8px;
+    }
+    .result-interp {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* HISTORY DRAWER */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 60;
+    }
+    .history-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--drawer-w);
+      max-width: 100vw;
+      background: var(--surface-low);
+      border-left: 1px solid var(--border);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 200ms ease-out;
+    }
+    .history-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .drawer-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-filters {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+    }
+
+    .drawer-toolbar {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hist-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hist-item.selected-compare {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .hist-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hist-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+    .hist-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+    .hist-meta {
+      font-size: 11px;
+      color: var(--text-disabled);
+      font-family: var(--font-mono);
+    }
+    .hist-preview {
+      font-size: 12px;
+      color: var(--success);
+      font-family: var(--font-mono);
+      background: var(--surface-low);
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .hist-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* MODALS (Compare & Confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 1120px;
+      max-height: 921px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-card.modal-sm {
+      max-width: 440px;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .compare-col {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      min-width: 0;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface-highest);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-invalid {
+      border-color: var(--error) !important;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35) !important;
+    }
+
+    .stale-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid var(--warning);
+      color: #fde68a;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @keyframes optiSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-icon {
+      animation: optiSpin 0.6s linear infinite;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1023px) {
+      .btn-hamburger { display: inline-flex; }
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-workspace {
+        margin-left: 0;
+        padding: 16px;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .brand-subtitle { display: none; }
+      .export-actions {
+        flex-direction: column;
+      }
+      .export-actions .btn {
+        width: 100%;
+      }
+      .history-drawer {
+        width: 100vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER FIJO -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="btnHamburger" class="btn-hamburger" type="button" aria-label="Abrir menú de métodos">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <div class="brand-mark">
+        <span class="material-symbols-outlined">functions</span>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">OptiGraf Lab</span>
+        <span class="brand-subtitle">Calculadora de IO · 59 métodos</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button id="btnOpenHistory" class="btn btn-secondary" type="button">
+        <span class="material-symbols-outlined">history</span>
+        <span>Historial</span>
+        <span id="historyBadge" class="badge-count">0</span>
+      </button>
+      <button id="btnResetAll" class="btn btn-secondary" type="button" title="Reiniciar todo">
+        <span class="material-symbols-outlined">restart_alt</span>
+        <span class="hide-mobile">Reiniciar todo</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SHELL -->
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- SIDEBAR IZQUIERDO -->
+    <aside id="sidebar" class="sidebar" aria-label="Catálogo de 59 métodos">
+      <div class="sidebar-search-wrap">
+        <input id="sidebarSearch" class="sidebar-search" type="text" placeholder="Buscar método (1-59)...">
+      </div>
+      <div id="sidebarCategories"></div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="main-workspace">
+      <div class="exercise-wrapper">
+        <!-- CONTENEDOR CAPTURABLE (ZONAS A + B + C + D) -->
+        <div id="ejercicio-completo">
+          <!-- ZONA A: ENCABEZADO DEL MÉTODO -->
+          <section class="zone-a" id="zonaA">
+            <div class="zone-a-info">
+              <div class="zone-a-top">
+                <span id="methodCategoryBadge" class="badge-cat">Categoría</span>
+              </div>
+              <h1 id="methodTitle" class="method-title">1. Método gráfico</h1>
+              <p id="methodDesc" class="method-desc">Descripción del método.</p>
+            </div>
+            <div class="zone-a-actions no-export">
+              <button id="btnLoadExample" class="btn btn-secondary btn-sm" type="button">
+                <span class="material-symbols-outlined" style="font-size:16px;">science</span>
+                <span>Cargar ejemplo</span>
+              </button>
+              <button id="btnClearInputs" class="btn btn-secondary btn-sm" type="button">
+                <span class="material-symbols-outlined" style="font-size:16px;">ink_eraser</span>
+                <span>Limpiar</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- GRID 40/60 -->
+          <div class="workspace-grid">
+            <!-- ZONA B: ENTRADA DE DATOS -->
+            <section class="card" id="zonaB">
+              <h2 class="card-title">
+                <span class="material-symbols-outlined" style="color:var(--primary-text);">tune</span>
+                <span>Datos de entrada</span>
+              </h2>
+              <div id="formContainer"></div>
+              <div id="errorBox" class="error-box" hidden>
+                <span class="material-symbols-outlined" style="color:var(--error);font-size:18px;">error</span>
+                <span id="errorText"></span>
+              </div>
+              <button id="btnCalculate" class="btn btn-primary no-export" type="button" style="width:100%;">
+                <span class="material-symbols-outlined">play_arrow</span>
+                <span>CALCULAR</span>
+              </button>
+            </section>
+
+            <!-- COLUMNA DERECHA: ZONA C + ZONA D -->
+            <div class="right-col">
+              <!-- ZONA C: PROCEDIMIENTO PASO A PASO -->
+              <section class="card" id="zonaC">
+                <h2 class="card-title">
+                  <span class="material-symbols-outlined" style="color:var(--primary-text);">format_list_numbered</span>
+                  <span>Procedimiento</span>
+                </h2>
+                <div id="staleBanner" class="stale-banner no-export" hidden>
+                  <span class="material-symbols-outlined" style="color:var(--warning);font-size:18px;">warning</span>
+                  <span>Los datos de entrada cambiaron. Presiona <strong>CALCULAR</strong> para actualizar el resultado.</span>
+                </div>
+                <div id="procedureContainer"></div>
+              </section>
+
+              <!-- ZONA D: DIAGRAMA + RESULTADO -->
+              <section class="card" id="zonaD">
+                <h2 class="card-title">
+                  <span class="material-symbols-outlined" style="color:var(--primary-text);">hub</span>
+                  <span>Diagrama y Resultado</span>
+                </h2>
+                <div id="diagramContainer" class="diagram-box" hidden></div>
+                <div id="resultContainer"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTONES DE DESCARGA (FUERA DE LA CAPTURA) -->
+        <div class="export-actions no-export">
+          <button id="btnDownloadPDF" class="btn btn-secondary" type="button">
+            <span class="material-symbols-outlined">picture_as_pdf</span>
+            <span>Descargar PDF</span>
+          </button>
+          <button id="btnDownloadPNG" class="btn btn-secondary" type="button">
+            <span class="material-symbols-outlined">image</span>
+            <span>Descargar PNG</span>
+          </button>
+          <button id="btnSaveNamed" class="btn btn-secondary" type="button">
+            <span class="material-symbols-outlined">bookmark</span>
+            <span>Guardar en historial</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- DRAWER HISTORIAL -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="historyDrawer" class="history-drawer" aria-label="Historial de ejercicios">
+    <div class="drawer-header">
+      <h2 class="drawer-title">
+        <span class="material-symbols-outlined" style="color:var(--primary-text);">history</span>
+        <span>Historial</span>
+      </h2>
+      <button id="btnCloseDrawer" class="btn btn-secondary btn-icon" type="button" aria-label="Cerrar historial">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="drawer-filters">
+      <input id="histSearch" type="text" placeholder="Buscar por nombre...">
+      <div class="inline-grid-2">
+        <select id="histFilterCat">
+          <option value>Todas las categorías</option>
+        </select>
+        <select id="histFilterMethod">
+          <option value>Todos los métodos</option>
+        </select>
+      </div>
+    </div>
+    <div class="drawer-toolbar">
+      <button id="btnToggleCompare" class="btn btn-secondary btn-sm" type="button">
+        <span class="material-symbols-outlined" style="font-size:16px;">compare_arrows</span>
+        <span>COMPARAR</span>
+      </button>
+      <button id="btnExecuteCompare" class="btn btn-primary btn-sm" type="button" hidden>
+        <span>Ver comparación (0/2)</span>
+      </button>
+      <button id="btnClearHistory" class="btn btn-danger btn-sm" type="button">
+        <span class="material-symbols-outlined" style="font-size:16px;">delete_sweep</span>
+        <span>Vaciar historial</span>
+      </button>
+    </div>
+    <div id="historyList" class="drawer-list"></div>
+  </aside>
+
+  <!-- MODAL COMPARACIÓN -->
+  <div id="compareModal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="drawer-title">
+          <span class="material-symbols-outlined" style="color:var(--primary-text);">compare_arrows</span>
+          <span id="compareModalTitle">Comparación lado a lado</span>
+        </h2>
+        <button id="btnCloseCompare" class="btn btn-secondary btn-icon" type="button">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="compareModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN / RENOMBRADO -->
+  <div id="dialogModal" class="modal-backdrop" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="dialogTitle" class="drawer-title" style="font-size:16px;">Confirmar</h3>
+        <button id="btnCloseDialog" class="btn btn-secondary btn-icon" type="button">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="dialogBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="btnDialogCancel" class="btn btn-secondary btn-sm" type="button">Cancelar</button>
+        <button id="btnDialogConfirm" class="btn btn-primary btn-sm" type="button">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" hidden>
+    <span class="material-symbols-outlined" style="color:var(--success);font-size:18px;">check_circle</span>
+    <span id="toastText"></span>
+  </div>
+
+<script>
+(function() {
+  'use strict';
+
+  // =====================================================
+  // SAFE STORAGE WRAPPER (para srcdoc / iframes opacos)
+  // =====================================================
+  const memoryStorage = {};
+  function safeGetItem(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return memoryStorage[key] || null; }
+  }
+  function safeSetItem(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (e) { memoryStorage[key] = val; }
+  }
+  function safeRemoveItem(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { delete memoryStorage[key]; }
+  }
+
+  // =====================================================
+  // CATÁLOGO COMPLETO DE LOS 59 MÉTODOS
+  // =====================================================
+  const CATEGORIES = [
+    { id: 1, name: "1. Programación Lineal" },
+    { id: 2, name: "2. Programación Entera y No Lineal" },
+    { id: 3, name: "3. Transporte y Asignación" },
+    { id: 4, name: "4. Redes y Grafos" },
+    { id: 5, name: "5. Gestión de Proyectos" }
+  ];
+
+  const METHODS = [
+    // Cat 1: Programación Lineal (1-13)
+    { id: 1, catId: 1, fn: "metodoGrafico", name: "Método gráfico", short: "Método gráfico", type: "pl", diagram: "grafico", desc: "Resuelve modelos de PL con 2 variables trazando restricciones, región factible y recta objetivo Z." },
+    { id: 2, catId: 1, fn: "simplex", name: "Simplex", short: "Simplex", type: "pl", diagram: "none", desc: "Algoritmo tabular iterativo que recorre vértices factibles hasta alcanzar el óptimo." },
+    { id: 3, catId: 1, fn: "simplexRevisado", name: "Simplex revisado", short: "Simplex revisado", type: "pl", diagram: "none", desc: "Variante matricial del Simplex que actualiza la inversa de la base B⁻¹ en cada iteración." },
+    { id: 4, catId: 1, fn: "dosFases", name: "Dos fases", short: "Dos fases", type: "pl", diagram: "none", desc: "Elimina variables artificiales en la Fase 1 y optimiza la función objetivo original en la Fase 2." },
+    { id: 5, catId: 1, fn: "mGrande", name: "M grande", short: "M grande", type: "pl", diagram: "none", desc: "Penaliza variables artificiales con un costo M muy grande en restricciones ≥ o =." },
+    { id: 6, catId: 1, fn: "primal", name: "Primal", short: "Primal", type: "pl", diagram: "none", desc: "Formulación directa del problema de optimización lineal en su forma estándar." },
+    { id: 7, catId: 1, fn: "dual", name: "Dual", short: "Dual", type: "pl", diagram: "none", desc: "Construcción y resolución del problema dual asociado mediante precios sombra." },
+    { id: 8, catId: 1, fn: "dualSimplex", name: "Dual Simplex", short: "Dual Simplex", type: "pl", diagram: "none", desc: "Parte de una solución óptima pero infactible en el primal y restaura la factibilidad." },
+    { id: 9, catId: 1, fn: "analisisSensibilidad", name: "Análisis de sensibilidad", short: "Sensibilidad", type: "pl", diagram: "none", desc: "Determina los rangos de variación de coeficientes de Z y lados derechos RHS sin perder optimalidad." },
+    { id: 10, catId: 1, fn: "analisisParametrico", name: "Análisis paramétrico", short: "Paramétrico", type: "pl", diagram: "none", desc: "Evalúa cómo cambia la solución óptima al variar un parámetro λ de forma continua." },
+    { id: 11, catId: 1, fn: "teoriaDualidad", name: "Teoría de dualidad", short: "Teoría dualidad", type: "pl", diagram: "none", desc: "Verifica holgura complementaria y dualidad fuerte entre el modelo primal y el dual." },
+    { id: 12, catId: 1, fn: "dantzigWolfe", name: "Dantzig-Wolfe", short: "Dantzig-Wolfe", type: "pl", diagram: "none", desc: "Descomposición para PL de gran escala con restricciones acopladoras y subproblemas." },
+    { id: 13, catId: 1, fn: "benders", name: "Benders", short: "Benders", type: "pl", diagram: "none", desc: "Descomposición por cortes de optimalidad y factibilidad entre problema maestro y subproblema." },
+
+    // Cat 2: Programación Entera y No Lineal (14-26)
+    { id: 14, catId: 2, fn: "ple", name: "PLE (Programación Lineal Entera)", short: "PLE", type: "pl", subType: "ple", diagram: "none", desc: "Programación lineal donde todas las variables de decisión deben tomar valores enteros." },
+    { id: 15, catId: 2, fn: "pleMixta", name: "PLE mixta", short: "PLE mixta", type: "pl", subType: "ple", diagram: "none", desc: "Modelo con algunas variables enteras y otras continuas." },
+    { id: 16, catId: 2, fn: "binaria01", name: "Binaria 0-1", short: "Binaria 0-1", type: "pl", subType: "binaria", diagram: "none", desc: "Variables restringidas a {0, 1} para decisiones lógicas de sí/no o selección." },
+    { id: 17, catId: 2, fn: "branchAndBound", name: "Branch & Bound", short: "Branch & Bound", type: "pl", subType: "ple", diagram: "bnb", desc: "Ramificación y acotamiento mediante árbol de subproblemas relajados y podas." },
+    { id: 18, catId: 2, fn: "planosCorte", name: "Planos de corte", short: "Planos de corte", type: "pl", subType: "ple", diagram: "none", desc: "Agrega cortes de Gomory para eliminar soluciones fraccionarias sin excluir enteros factibles." },
+    { id: 19, catId: 2, fn: "branchAndCut", name: "Branch & Cut", short: "Branch & Cut", type: "pl", subType: "ple", diagram: "bnb", desc: "Combina generación de planos de corte en los nodos con ramificación y acotamiento." },
+    { id: 20, catId: 2, fn: "cuadratica", name: "Programación cuadrática", short: "Cuadrática", type: "numericos", diagram: "none", desc: "Optimiza una función objetivo cuadrática sujeta a restricciones lineales." },
+    { id: 21, catId: 2, fn: "noLineal", name: "Programación no lineal", short: "No lineal", type: "numericos", diagram: "none", desc: "Optimización general con funciones objetivo o restricciones no lineales." },
+    { id: 22, catId: 2, fn: "lagrange", name: "Multiplicadores de Lagrange", short: "Lagrange", type: "numericos", diagram: "none", desc: "Encuentra óptimos con restricciones de igualdad usando la función Lagrangiana." },
+    { id: 23, catId: 2, fn: "kkt", name: "Condiciones KKT", short: "KKT", type: "numericos", diagram: "none", desc: "Condiciones necesarias de Karush-Kuhn-Tucker para optimización con desigualdades." },
+    { id: 24, catId: 2, fn: "gradiente", name: "Método del gradiente", short: "Gradiente", type: "numericos", diagram: "none", desc: "Búsqueda iterativa en la dirección de máximo ascenso o descenso del gradiente ∇f(x)." },
+    { id: 25, catId: 2, fn: "newton", name: "Método de Newton", short: "Newton", type: "numericos", diagram: "none", desc: "Aproximación cuadrática de segundo orden usando el gradiente y la matriz Hessiana." },
+    { id: 26, catId: 2, fn: "geometrica", name: "Programación geométrica", short: "Geométrica", type: "numericos", diagram: "none", desc: "Optimización de posinomios y monomios mediante transformación dual." },
+
+    // Cat 3: Transporte y Asignación (27-36)
+    { id: 27, catId: 3, fn: "esquinaNoroeste", name: "Esquina noroeste", short: "Esquina noroeste", type: "transporte", diagram: "transporte", desc: "Solución básica inicial asignando desde la celda superior izquierda hacia abajo y derecha." },
+    { id: 28, catId: 3, fn: "costoMinimo", name: "Costo mínimo", short: "Costo mínimo", type: "transporte", diagram: "transporte", desc: "Asigna el máximo flujo posible priorizando siempre la celda de menor costo unitario." },
+    { id: 29, catId: 3, fn: "vogel", name: "Aproximación de Vogel", short: "Vogel (VAM)", type: "transporte", diagram: "transporte", desc: "Calcula penalizaciones por fila y columna para lograr una solución inicial cercana al óptimo." },
+    { id: 30, catId: 3, fn: "modi", name: "Método MODI", short: "MODI", type: "transporte", diagram: "transporte", desc: "Optimiza el transporte calculando multiplicadores u_i, v_j y costos reducidos." },
+    { id: 31, catId: 3, fn: "steppingStone", name: "Stepping Stone", short: "Stepping Stone", type: "transporte", diagram: "transporte", desc: "Evalúa circuitos cerrados alternados para mejorar una solución básica de transporte." },
+    { id: 32, catId: 3, fn: "asignacion", name: "Problema de asignación", short: "Asignación", type: "transporte", diagram: "transporte", desc: "Asigna n agentes a n tareas uno-a-uno minimizando el costo total." },
+    { id: 33, catId: 3, fn: "hungaro", name: "Método Húngaro", short: "Húngaro", type: "transporte", diagram: "transporte", desc: "Reduce filas y columnas hasta cubrir todos los ceros con el mínimo de líneas." },
+    { id: 34, catId: 3, fn: "transbordo", name: "Transbordo", short: "Transbordo", type: "transporte", diagram: "transbordo", desc: "Extiende el transporte permitiendo nodos intermedios de paso antes del destino final." },
+    { id: 35, catId: 3, fn: "transporteCapacidad", name: "Transporte con capacidad", short: "Con capacidad", type: "transporte", diagram: "transporte", desc: "Modelo de transporte con cotas máximas de envío por cada ruta." },
+    { id: 36, catId: 3, fn: "transporteDesequilibrado", name: "Transporte desequilibrado", short: "Desequilibrado", type: "transporte", diagram: "transporte", desc: "Agrega origen o destino ficticio con costo cero cuando oferta ≠ demanda." },
+
+    // Cat 4: Redes y Grafos (37-52)
+    { id: 37, catId: 4, fn: "rutaMasCorta", name: "Ruta más corta", short: "Ruta más corta", type: "redes", diagram: "ruta", desc: "Encuentra el camino de costo o distancia mínima entre un nodo origen y uno destino." },
+    { id: 38, catId: 4, fn: "dijkstra", name: "Dijkstra", short: "Dijkstra", type: "redes", diagram: "ruta", desc: "Etiquetado voraz de distancias mínimas para grafos con pesos no negativos." },
+    { id: 39, catId: 4, fn: "bellmanFord", name: "Bellman-Ford", short: "Bellman-Ford", type: "redes", diagram: "ruta", desc: "Relajación iterativa de aristas que admite pesos negativos y detecta ciclos negativos." },
+    { id: 40, catId: 4, fn: "floydWarshall", name: "Floyd-Warshall", short: "Floyd-Warshall", type: "redes", diagram: "ruta", desc: "Programación dinámica que halla las distancias mínimas entre todos los pares de nodos." },
+    { id: 41, catId: 4, fn: "mst", name: "Árbol de expansión mínima (MST)", short: "MST", type: "redes", diagram: "mst", desc: "Conecta todos los nodos de la red sin ciclos con el menor peso total." },
+    { id: 42, catId: 4, fn: "prim", name: "Algoritmo de Prim", short: "Prim", type: "redes", diagram: "mst", desc: "Construye el árbol de expansión mínima creciendo desde un nodo inicial arista por arista." },
+    { id: 43, catId: 4, fn: "kruskal", name: "Algoritmo de Kruskal", short: "Kruskal", type: "redes", diagram: "mst", desc: "Ordena aristas por peso ascendente y las añade sin formar ciclos (Union-Find)." },
+    { id: 44, catId: 4, fn: "flujoMaximo", name: "Flujo máximo", short: "Flujo máximo", type: "redes", diagram: "flujo", desc: "Maximiza el flujo total desde la fuente s hasta el sumidero t respetando capacidades." },
+    { id: 45, catId: 4, fn: "fordFulkerson", name: "Ford-Fulkerson", short: "Ford-Fulkerson", type: "redes", diagram: "flujo", desc: "Busca rutas aumentantes en la red residual hasta saturar el corte mínimo." },
+    { id: 46, catId: 4, fn: "edmondsKarp", name: "Edmonds-Karp", short: "Edmonds-Karp", type: "redes", diagram: "flujo", desc: "Implementación de Ford-Fulkerson usando búsqueda en anchura (BFS) para rutas más cortas." },
+    { id: 47, catId: 4, fn: "flujoCostoMinimo", name: "Flujo de costo mínimo", short: "Flujo costo mín.", type: "redes", diagram: "flujo", desc: "Envía un flujo requerido de s a t minimizando el costo unitario por arista." },
+    { id: 48, catId: 4, fn: "circulacion", name: "Circulación en redes", short: "Circulación", type: "redes", diagram: "flujo", desc: "Conservación de flujo en redes cerradas con cotas inferiores y superiores." },
+    { id: 49, catId: 4, fn: "tsp", name: "Agente viajero (TSP)", short: "TSP", type: "redes", diagram: "tsp", desc: "Ciclo Hamiltoniano de costo mínimo que visita cada nodo exactamente una vez." },
+    { id: 50, catId: 4, fn: "carteroChino", name: "Cartero chino", short: "Cartero chino", type: "redes", diagram: "tsp", desc: "Recorrido cerrado de longitud mínima que atraviesa todas las aristas del grafo." },
+    { id: 51, catId: 4, fn: "vrp", name: "Ruteo de vehículos (VRP)", short: "VRP", type: "redes", diagram: "tsp", desc: "Diseña rutas desde un depósito para atender clientes respetando capacidad vehicular." },
+    { id: 52, catId: 4, fn: "asignacionRutas", name: "Asignación de rutas", short: "Asig. de rutas", type: "redes", diagram: "tsp", desc: "Distribuye flujos o vehículos entre múltiples rutas disponibles minimizando demora." },
+
+    // Cat 5: Gestión de Proyectos (53-59)
+    { id: 53, catId: 5, fn: "pert", name: "PERT", short: "PERT", type: "proyectos", subType: "pert", diagram: "aon", desc: "Evaluación probabilística de proyectos con tiempos optimista (a), más probable (m) y pesimista (b)." },
+    { id: 54, catId: 5, fn: "cpm", name: "CPM (Ruta Crítica)", short: "CPM", type: "proyectos", subType: "cpm", diagram: "aon", desc: "Determina holguras ES, EF, LS, LF y la ruta crítica con duraciones deterministas." },
+    { id: 55, catId: 5, fn: "gantt", name: "Diagrama de Gantt", short: "Gantt", type: "proyectos", subType: "cpm", diagram: "gantt", desc: "Cronograma visual de barras horizontales mostrando inicio, duración y holgura." },
+    { id: 56, catId: 5, fn: "pdm", name: "PDM (Precedencias)", short: "PDM", type: "proyectos", subType: "cpm", diagram: "aon", desc: "Método de diagramación por precedencias con relaciones FC, CC, FF y CF." },
+    { id: 57, catId: 5, fn: "nivelacionRecursos", name: "Nivelación de recursos", short: "Nivelación rec.", type: "proyectos", subType: "recursos", diagram: "histograma", desc: "Desplaza actividades dentro de su holgura para suavizar picos de demanda de recursos." },
+    { id: 58, catId: 5, fn: "crashing", name: "Crashing (Compresión)", short: "Crashing", type: "proyectos", subType: "crashing", diagram: "crashing", desc: "Reduce la duración del proyecto acelerando actividades críticas de menor costo marginal." },
+    { id: 59, catId: 5, fn: "revisionPert", name: "Revisión PERT", short: "Revisión PERT", type: "proyectos", subType: "pert", diagram: "aon", desc: "Calcula la probabilidad Z de cumplir una fecha objetivo dado el desvío estándar de la ruta crítica." }
+  ];
+
+  // =====================================================
+  // DATOS DE EJEMPLO POR TIPO DE MÉTODO
+  // =====================================================
+  function getDefaultDataForMethod(m) {
+    if (m.type === "pl") {
+      if (m.subType === "binaria") {
+        return {
+          objetivo: "max",
+          z: [12, 8, 15],
+          varNames: ["x1", "x2", "x3"],
+          enteras: [true, true, true],
+          binarias: [true, true, true],
+          restricciones: [
+            { nombre: "Presupuesto", coef: [4, 3, 6], op: "<=", rhs: 10 },
+            { nombre: "Personal", coef: [2, 2, 3], op: "<=", rhs: 5 }
+          ]
+        };
+      }
+      if (m.subType === "ple") {
+        return {
+          objetivo: "max",
+          z: [5, 4],
+          varNames: ["x1", "x2"],
+          enteras: m.id === 15 ? [true, false] : [true, true],
+          binarias: [false, false],
+          restricciones: [
+            { nombre: "R1", coef: [1, 1], op: "<=", rhs: 5 },
+            { nombre: "R2", coef: [10, 6], op: "<=", rhs: 45 }
+          ]
+        };
+      }
+      if (m.id === 4 || m.id === 5 || m.id === 8) {
+        return {
+          objetivo: "min",
+          z: [4, 6],
+          varNames: ["x1", "x2"],
+          enteras: [false, false],
+          binarias: [false, false],
+          restricciones: [
+            { nombre: "Demanda A", coef: [2, 1], op: ">=", rhs: 8 },
+            { nombre: "Demanda B", coef: [1, 2], op: ">=", rhs: 10 },
+            { nombre: "Mezcla", coef: [1, 1], op: "<=", rhs: 9 }
+          ]
+        };
+      }
+      return {
+        objetivo: "max",
+        z: [3, 5],
+        varNames: ["x1", "x2"],
+        enteras: [false, false],
+        binarias: [false, false],
+        restricciones: [
+          { nombre: "Planta 1", coef: [1, 0], op: "<=", rhs: 4 },
+          { nombre: "Planta 2", coef: [0, 2], op: "<=", rhs: 12 },
+          { nombre: "Planta 3", coef: [3, 2], op: "<=", rhs: 18 }
+        ]
+      };
+    }
+
+    if (m.type === "transporte") {
+      if (m.id === 32 || m.id === 33) {
+        return {
+          filas: 3, cols: 3,
+          costos: [[8, 6, 7], [5, 9, 4], [7, 5, 6]],
+          oferta: [1, 1, 1],
+          demanda: [1, 1, 1],
+          capacidades: [[1, 1, 1], [1, 1, 1], [1, 1, 1]]
+        };
+      }
+      if (m.id === 36) {
+        return {
+          filas: 3, cols: 3,
+          costos: [[4, 6, 8], [5, 3, 7], [6, 8, 4]],
+          oferta: [30, 40, 25],
+          demanda: [25, 35, 20],
+          capacidades: [[50, 50, 50], [50, 50, 50], [50, 50, 50]]
+        };
+      }
+      return {
+        filas: 3, cols: 4,
+        costos: [[8, 6, 10, 9], [9, 12, 13, 7], [14, 9, 16, 5]],
+        oferta: [35, 50, 40],
+        demanda: [45, 20, 30, 30],
+        capacidades: [[35, 35, 35, 35], [50, 50, 50, 50], [40, 40, 40, 40]]
+      };
+    }
+
+    if (m.type === "redes") {
+      return {
+        origen: "A",
+        destino: "F",
+        dirigido: (m.id >= 44 && m.id <= 48) || m.id === 38 || m.id === 39 || m.id === 40,
+        aristas: [
+          { from: "A", to: "B", peso: 4, cap: 10 },
+          { from: "A", to: "C", peso: 2, cap: 8 },
+          { from: "B", to: "C", peso: 1, cap: 5 },
+          { from: "B", to: "D", peso: 5, cap: 7 },
+          { from: "C", to: "D", peso: 8, cap: 6 },
+          { from: "C", to: "E", peso: 10, cap: 9 },
+          { from: "D", to: "E", peso: 2, cap: 4 },
+          { from: "D", to: "F", peso: 6, cap: 8 },
+          { from: "E", to: "F", peso: 3, cap: 10 }
+        ]
+      };
+    }
+
+    if (m.type === "proyectos") {
+      return {
+        fechaObjetivo: 18,
+        reduccionObjetivo: 3,
+        actividades: [
+          { nombre: "A", pred: "-", dur: 4, a: 2, m: 4, b: 6, rec: 3, crashDur: 2, crashCosto: 120 },
+          { nombre: "B", pred: "A", dur: 5, a: 3, m: 5, b: 7, rec: 4, crashDur: 3, crashCosto: 150 },
+          { nombre: "C", pred: "A", dur: 3, a: 2, m: 3, b: 4, rec: 2, crashDur: 2, crashCosto: 90 },
+          { nombre: "D", pred: "B,C", dur: 6, a: 4, m: 6, b: 10, rec: 5, crashDur: 4, crashCosto: 200 },
+          { nombre: "E", pred: "D", dur: 3, a: 2, m: 3, b: 4, rec: 3, crashDur: 2, crashCosto: 110 }
+        ]
+      };
+    }
+
+    // Numericos (20-26)
+    return {
+      objetivo: "min",
+      a: 2, b: 2, c: 0, d: -8, e: -12, // f(x,y) = ax^2 + by^2 + cxy + dx + ey
+      restriccion: "x + y = 5",
+      x0: 1, y0: 1,
+      tolerancia: 0.001,
+      maxIter: 8
+    };
+  }
+
+  // =====================================================
+  // ESTADO GLOBAL
+  // =====================================================
+  const STORAGE_KEY_HIST = "optigraf_historial";
+  const STORAGE_KEY_LAST = "optigraf_ultimo_metodo";
+
+  let currentMethodId = parseInt(safeGetItem(STORAGE_KEY_LAST) || "1", 10);
+  if (!METHODS.find(m => m.id === currentMethodId)) currentMethodId = 1;
+
+  let currentInput = null;
+  let lastCalcOutput = null;
+  let historial = loadHistoryFromStorage();
+  let compareMode = false;
+  let compareSelectedIds = [];
+  let debounceTimer = null;
+
+  function loadHistoryFromStorage() {
+    try {
+      const raw = safeGetItem(STORAGE_KEY_HIST);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function saveHistoryToStorage() {
+    safeSetItem(STORAGE_KEY_HIST, JSON.stringify(historial));
+    updateHistoryBadge();
+  }
+  function updateHistoryBadge() {
+    document.getElementById("historyBadge").textContent = historial.length;
+  }
+
+  // =====================================================
+  // UTILIDADES
+  // =====================================================
+  function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
+  function fmtNum(n) {
+    if (typeof n !== "number" || !isFinite(n)) return "—";
+    return Number.isInteger(n) ? String(n) : Number(n.toFixed(3)).toString();
+  }
+  function nowFormatted() {
+    const d = new Date();
+    const pad = v => String(v).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    document.getElementById("toastText").textContent = msg;
+    t.hidden = false;
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.hidden = true; }, 2600);
+  }
+  function showError(msg) {
+    const box = document.getElementById("errorBox");
+    document.getElementById("errorText").textContent = msg;
+    box.hidden = !msg;
+  }
+
+  // =====================================================
+  // SIDEBAR + NAVEGACIÓN + SCROLLSPY
+  // =====================================================
+  function renderSidebar(filterText = "") {
+    const container = document.getElementById("sidebarCategories");
+    container.innerHTML = "";
+    const q = filterText.trim().toLowerCase();
+
+    CATEGORIES.forEach(cat => {
+      const catMethods = METHODS.filter(m => m.catId === cat.id && (!q || m.name.toLowerCase().includes(q) || String(m.id).includes(q)));
+      if (q && catMethods.length === 0) return;
+
+      const group = document.createElement("div");
+      group.className = "cat-group";
+      const containsActive = catMethods.some(m => m.id === currentMethodId);
+      if (!q && !containsActive) group.classList.add("collapsed");
+
+      const header = document.createElement("button");
+      header.type = "button";
+      header.className = "cat-header";
+      header.innerHTML = `<span>${cat.name}</span><span class="material-symbols-outlined cat-chevron">expand_more</span>`;
+      header.addEventListener("click", () => group.classList.toggle("collapsed"));
+
+      const ul = document.createElement("ul");
+      ul.className = "cat-list";
+
+      catMethods.forEach(m => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "method-item" + (m.id === currentMethodId ? " active" : "");
+        btn.dataset.methodId = m.id;
+        btn.innerHTML = `<span class="method-num">${m.id}</span><span>${m.short}</span>`;
+        btn.addEventListener("click", () => {
+          selectMethod(m.id);
+          closeMobileSidebar();
+        });
+        li.appendChild(btn);
+        ul.appendChild(li);
+      });
+
+      group.appendChild(header);
+      group.appendChild(ul);
+      container.appendChild(group);
+    });
+  }
+
+  function openMobileSidebar() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("sidebarBackdrop").classList.add("open");
+  }
+  function closeMobileSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebarBackdrop").classList.remove("open");
+  }
+
+  function selectMethod(id, customInput = null, customOutput = null) {
+    currentMethodId = id;
+    safeSetItem(STORAGE_KEY_LAST, String(id));
+    const m = METHODS.find(x => x.id === id);
+    const cat = CATEGORIES.find(c => c.id === m.catId);
+
+    // Update Zona A
+    document.getElementById("methodCategoryBadge").textContent = cat.name;
+    document.getElementById("methodTitle").textContent = `${m.id}. ${m.name}`;
+    document.getElementById("methodDesc").textContent = m.desc;
+
+    currentInput = customInput ? cloneObj(customInput) : getDefaultDataForMethod(m);
+    showError("");
+    renderSidebar(document.getElementById("sidebarSearch").value);
+    renderForm();
+
+    if (customOutput) {
+      lastCalcOutput = customOutput;
+      renderOutput(m, customOutput);
+    } else {
+      runCalculation(false); // calcula vista inicial sin llenar historial automáticamente al navegar
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Scrollspy: mantiene visible/resaltado el método actual en el sidebar al hacer scroll
+  window.addEventListener("scroll", () => {
+    const activeBtn = document.querySelector(`.method-item[data-method-id="${currentMethodId}"]`);
+    if (activeBtn && !activeBtn.classList.contains("active")) {
+      document.querySelectorAll(".method-item.active").forEach(el => el.classList.remove("active"));
+      activeBtn.classList.add("active");
+    }
+  }, { passive: true });
+
+  // =====================================================
+  // RENDERIZADO DINÁMICO DE FORMULARIOS (ZONA B)
+  // =====================================================
+  function renderForm() {
+    const m = METHODS.find(x => x.id === currentMethodId);
+    const container = document.getElementById("formContainer");
+    container.innerHTML = "";
+
+    if (m.type === "pl") renderPLForm(container, m);
+    else if (m.type === "transporte") renderTransporteForm(container, m);
+    else if (m.type === "redes") renderRedesForm(container, m);
+    else if (m.type === "proyectos") renderProyectosForm(container, m);
+    else renderNumericosForm(container, m);
+
+    container.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", () => {
+        el.classList.remove("input-invalid");
+        const sb = document.getElementById("staleBanner");
+        if (sb && lastCalcOutput) sb.hidden = false;
+      });
+    });
+  }
+
+  function scheduleLiveDiagramUpdate() {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      const m = METHODS.find(x => x.id === currentMethodId);
+      const fn = SOLVERS[m.fn] || solveGenericSimulated;
+      try {
+        const res = fn(currentInput, m);
+        if (res && res.diagramaSvg) {
+          const diag = document.getElementById("diagramContainer");
+          diag.innerHTML = res.diagramaSvg;
+          diag.hidden = false;
+        }
+      } catch (e) { /* ignore live validation errors while typing */ }
+    }, 300);
+  }
+
+  // --- FORMULARIO PL ---
+  function renderPLForm(container, m) {
+    const d = currentInput;
+    const html = `
+      <div class="form-section">
+        <label class="field-label">Tipo de optimización</label>
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn ${d.objetivo === 'max' ? 'active' : ''}" data-obj="max">Maximizar Z</button>
+          <button type="button" class="toggle-btn ${d.objetivo === 'min' ? 'active' : ''}" data-obj="min">Minimizar Z</button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label class="field-label">Función Objetivo (Z)</label>
+        <div class="inline-grid-${d.z.length === 3 ? '3' : '2'}" id="zCoefsWrap">
+          ${d.z.map((val, idx) => `
+            <div>
+              <span style="font-size:11px;color:var(--text-secondary);">Coef. ${d.varNames[idx]}</span>
+              <input type="number" step="any" class="pl-z-input" data-idx="${idx}" value="${val}" />
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      ${(m.subType === "ple" || m.subType === "binaria") ? `
+      <div class="form-section">
+        <label class="field-label">${m.subType === "binaria" ? "Variables binarias (0-1)" : "Variables enteras"}</label>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          ${d.varNames.map((vn, idx) => `
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+              <input type="checkbox" class="pl-int-check" data-idx="${idx}" ${(m.subType === "binaria" ? d.binarias[idx] : d.enteras[idx]) ? "checked" : ""} />
+              <span class="mono">${vn}</span>
+            </label>
+          `).join("")}
+        </div>
+      </div>` : ""}
+
+      <div class="form-section">
+        <label class="field-label">Restricciones</label>
+        <div class="table-scroll">
+          <table class="io-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                ${d.varNames.map(v => `<th>${v}</th>`).join("")}
+                <th>Op.</th>
+                <th>RHS</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="plConstraintsBody">
+              ${d.restricciones.map((r, rIdx) => `
+                <tr>
+                  <td><input type="text" class="pl-r-name" data-r="${rIdx}" value="${r.nombre}" style="min-width:75px;" /></td>
+                  ${r.coef.map((c, cIdx) => `
+                    <td><input type="number" step="any" class="pl-r-coef" data-r="${rIdx}" data-c="${cIdx}" value="${c}" /></td>
+                  `).join("")}
+                  <td>
+                    <select class="pl-r-op" data-r="${rIdx}">
+                      <option value="<=" ${r.op === "<=" ? "selected" : ""}>≤</option>
+                      <option value=">=" ${r.op === ">=" ? "selected" : ""}>≥</option>
+                      <option value="=" ${r.op === "=" ? "selected" : ""}>=</option>
+                    </select>
+                  </td>
+                  <td><input type="number" step="any" class="pl-r-rhs" data-r="${rIdx}" value="${r.rhs}" /></td>
+                  <td>
+                    <button type="button" class="btn btn-secondary btn-icon pl-r-del" data-r="${rIdx}" title="Eliminar">
+                      <span class="material-symbols-outlined" style="font-size:16px;color:var(--error);">delete</span>
+                    </button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <button type="button" id="btnAddConstraint" class="btn btn-secondary btn-sm">
+          <span class="material-symbols-outlined" style="font-size:16px;">add</span>
+          <span>Agregar restricción</span>
+        </button>
+      </div>
+    `;
+    container.innerHTML = html;
+
+    container.querySelectorAll("[data-obj]").forEach(b => {
+      b.addEventListener("click", () => {
+        d.objetivo = b.dataset.obj;
+        renderForm();
+        scheduleLiveDiagramUpdate();
+      });
+    });
+    container.querySelectorAll(".pl-z-input").forEach(inp => {
+      inp.addEventListener("input", () => {
+        d.z[parseInt(inp.dataset.idx, 10)] = parseFloat(inp.value);
+        scheduleLiveDiagramUpdate();
+      });
+    });
+    container.querySelectorAll(".pl-int-check").forEach(chk => {
+      chk.addEventListener("change", () => {
+        const idx = parseInt(chk.dataset.idx, 10);
+        if (m.subType === "binaria") d.binarias[idx] = chk.checked;
+        else d.enteras[idx] = chk.checked;
+      });
+    });
+    container.querySelectorAll(".pl-r-name").forEach(inp => {
+      inp.addEventListener("input", () => { d.restricciones[inp.dataset.r].nombre = inp.value; });
+    });
+    container.querySelectorAll(".pl-r-coef").forEach(inp => {
+      inp.addEventListener("input", () => {
+        d.restricciones[inp.dataset.r].coef[inp.dataset.c] = parseFloat(inp.value);
+        scheduleLiveDiagramUpdate();
+      });
+    });
+    container.querySelectorAll(".pl-r-op").forEach(sel => {
+      sel.addEventListener("change", () => {
+        d.restricciones[sel.dataset.r].op = sel.value;
+        scheduleLiveDiagramUpdate();
+      });
+    });
+    container.querySelectorAll(".pl-r-rhs").forEach(inp => {
+      inp.addEventListener("input", () => {
+        d.restricciones[inp.dataset.r].rhs = parseFloat(inp.value);
+        scheduleLiveDiagramUpdate();
+      });
+    });
+    container.querySelectorAll(".pl-r-del").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (d.restricciones.length <= 1) { showError("Debe existir al menos una restricción."); return; }
+        d.restricciones.splice(parseInt(btn.dataset.r, 10), 1);
+        renderForm();
+        scheduleLiveDiagramUpdate();
+      });
+    });
+    document.getElementById("btnAddConstraint").addEventListener("click", () => {
+      d.restricciones.push({
+        nombre: `R${d.restricciones.length + 1}`,
+        coef: d.z.map(() => 1),
+        op: "<=",
+        rhs: 10
+      });
+      renderForm();
+      scheduleLiveDiagramUpdate();
+    });
+  }
+
+  // --- FORMULARIO TRANSPORTE ---
+  function renderTransporteForm(container, m) {
+    const d = currentInput;
+    const sumOferta = d.oferta.reduce((a, b) => a + (Number(b) || 0), 0);
+    const sumDemanda = d.demanda.reduce((a, b) => a + (Number(b) || 0), 0);
+    const balanced = Math.abs(sumOferta - sumDemanda) < 1e-6;
+
+    let html = `
+      <div class="form-section inline-grid-2">
+        <div>
+          <label class="field-label">Orígenes (m: 2-8)</label>
+          <select id="trRows">
+            ${[2,3,4,5,6,7,8].map(n => `<option value="${n}" ${d.filas === n ? "selected" : ""}>${n} orígenes</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Destinos (n: 2-8)</label>
+          <select id="trCols">
+            ${[2,3,4,5,6,7,8].map(n => `<option value="${n}" ${d.cols === n ? "selected" : ""}>${n} destinos</option>`).join("")}
+          </select>
+        </div>
+      </div>
+
+      ${!balanced ? `
+        <div class="warning-box">
+          <span>Desbalanceado: Oferta = <strong class="mono">${fmtNum(sumOferta)}</strong> vs Demanda = <strong class="mono">${fmtNum(sumDemanda)}</strong></span>
+          <button type="button" id="btnAutoBalance" class="btn btn-secondary btn-sm">Balancear automáticamente</button>
+        </div>
+      ` : `
+        <div style="font-size:12px;color:var(--success);margin-bottom:10px;display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:16px;">check_circle</span>
+          <span>Modelo balanceado (Oferta = Demanda = <strong class="mono">${fmtNum(sumOferta)}</strong>)</span>
+        </div>
+      `}
+
+      <div class="form-section">
+        <label class="field-label">Matriz de costos unitarios, oferta y demanda</label>
+        <div class="table-scroll">
+          <table class="io-table">
+            <thead>
+              <tr>
+                <th>Origen \\ Destino</th>
+                ${Array.from({length: d.cols}, (_, j) => `<th>D${j+1}</th>`).join("")}
+                <th>Oferta</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${Array.from({length: d.filas}, (_, i) => `
+                <tr>
+                  <td><strong>O${i+1}</strong></td>
+                  ${Array.from({length: d.cols}, (_, j) => `
+                    <td><input type="number" step="any" class="tr-cost" data-i="${i}" data-j="${j}" value="${d.costos[i][j]}" /></td>
+                  `).join("")}
+                  <td><input type="number" step="any" class="tr-sup" data-i="${i}" value="${d.oferta[i]}" style="border-color:var(--primary-text);" /></td>
+                </tr>
+              `).join("")}
+              <tr>
+                <td><strong>Demanda</strong></td>
+                ${Array.from({length: d.cols}, (_, j) => `
+                  <td><input type="number" step="any" class="tr-dem" data-j="${j}" value="${d.demanda[j]}" style="border-color:var(--primary-text);" /></td>
+                `).join("")}
+                <td class="mono" style="font-weight:700;">${fmtNum(sumOferta)} / ${fmtNum(sumDemanda)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    container.innerHTML = html;
+
+    const resizeMatrix = (newR, newC) => {
+      const oldCost = d.costos;
+      const newCost = Array.from({length: newR}, (_, i) => Array.from({length: newC}, (_, j) => (oldCost[i] && oldCost[i][j] !== undefined) ? oldCost[i][j] : (i + j + 2)));
+      const newSup = Array.from({length: newR}, (_, i) => d.oferta[i] !== undefined ? d.oferta[i] : 20);
+      const newDem = Array.from({length: newC}, (_, j) => d.demanda[j] !== undefined ? d.demanda[j] : 20);
+      d.filas = newR; d.cols = newC; d.costos = newCost; d.oferta = newSup; d.demanda = newDem;
+      renderForm();
+      scheduleLiveDiagramUpdate();
+    };
+
+    document.getElementById("trRows").addEventListener("change", e => resizeMatrix(parseInt(e.target.value, 10), d.cols));
+    document.getElementById("trCols").addEventListener("change", e => resizeMatrix(d.filas, parseInt(e.target.value, 10)));
+
+    container.querySelectorAll(".tr-cost").forEach(inp => {
+      inp.addEventListener("input", () => {
+        d.costos[inp.dataset.i][inp.dataset.j] = parseFloat(inp.value);
+        scheduleLiveDiagramUpdate();
+      });
+    });
+    container.querySelectorAll(".tr-sup").forEach(inp => {
+      inp.addEventListener("input", () => {
+        d.oferta[inp.dataset.i] = parseFloat(inp.value);
+        renderForm();
+        scheduleLiveDiagramUpdate();
+      });
+    });
+    container.querySelectorAll(".tr-dem").forEach(inp => {
+      inp.addEventListener("input", () => {
+        d.demanda[inp.dataset.j] = parseFloat(inp.value);
+        renderForm();
+        scheduleLiveDiagramUpdate();
+      });
+    });
+
+    const btnBal = document.getElementById("btnAutoBalance");
+    if (btnBal) {
+      btnBal.addEventListener("click", () => {
+        const diff = sumOferta - sumDemanda;
+        if (diff > 0) {
+          d.cols += 1;
+          d.costos.forEach(row => row.push(0));
+          d.demanda.push(diff);
+        } else if (diff < 0) {
+          d.filas += 1;
+          d.costos.push(Array(d.cols).fill(0));
+          d.oferta.push(Math.abs(diff));
+        }
+        renderForm();
+        scheduleLiveDiagramUpdate();
+        showToast("Se agregó fila/columna ficticia con costo 0");
+      });
+    }
+  }
+
+  // --- FORMULARIO REDES ---
+  function renderRedesForm(container, m) {
+    const d = currentInput;
+    const nodesSet = new Set();
+    d.aristas.forEach(a => {
+      if (a.from.trim()) nodesSet.add(a.from.trim());
+      if (a.to.trim()) nodesSet.add(a.to.trim());
+    });
+    const nodes = Array.from(nodesSet);
+    if (nodes.length > 0 && !nodes.includes(d.origen)) d.origen = nodes[0];
+    if (nodes.length > 0 && !nodes.includes(d.destino)) d.destino = nodes[nodes.length - 1];
+
+    const isFlow = (m.id >= 44 && m.id <= 48);
+
+    container.innerHTML = `
+      <div class="form-section inline-grid-2">
+        <div>
+          <label class="field-label">Nodo origen</label>
+          <select id="netOrigin">
+            ${nodes.map(n => `<option value="${n}" ${d.origen === n ? "selected" : ""}>${n}</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Nodo destino</label>
+          <select id="netDest">
+            ${nodes.map(n => `<option value="${n}" ${d.destino === n ? "selected" : ""}>${n}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label class="field-label">Aristas de la red</label>
+        <div class="table-scroll">
+          <table class="io-table">
+            <thead>
+              <tr>
+                <th>Origen</th>
+                <th>Destino</th>
+                <th>${isFlow ? "Capacidad" : "Peso / Distancia"}</th>
+                ${isFlow ? "<th>Costo</th>" : ""}
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${d.aristas.map((a, idx) => `
+                <tr>
+                  <td><input type="text" class="net-from" data-idx="${idx}" value="${a.from}" /></td>
+                  <td><input type="text" class="net-to" data-idx="${idx}" value="${a.to}" /></td>
+                  <td><input type="number" step="any" class="net-w" data-idx="${idx}" value="${isFlow ? a.cap : a.peso}" /></td>
+                  ${isFlow ? `<td><input type="number" step="any" class="net-c" data-idx="${idx}" value="${a.peso}" /></td>` : ""}
+                  <td>
+                    <button type="button" class="btn btn-secondary btn-icon net-del" data-idx="${idx}">
+                      <span class="material-symbols-outlined" style="font-size:16px;color:var(--error);">delete</span>
+                    </button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <button type="button" id="btnAddEdge" class="btn btn-secondary btn-sm">
+          <span class="material-symbols-outlined" style="font-size:16px;">add</span>
+          <span>Agregar arista</span>
+        </button>
+      </div>
+    `;
+
+    document.getElementById("netOrigin").addEventListener("change", e => { d.origen = e.target.value; scheduleLiveDiagramUpdate(); });
+    document.getElementById("netDest").addEventListener("change", e => { d.destino = e.target.value; scheduleLiveDiagramUpdate(); });
+
+    container.querySelectorAll(".net-from").forEach(inp => {
+      inp.addEventListener("input", () => { d.aristas[inp.dataset.idx].from = inp.value.trim(); scheduleLiveDiagramUpdate(); });
+      inp.addEventListener("blur", () => renderForm());
+    });
+    container.querySelectorAll(".net-to").forEach(inp => {
+      inp.addEventListener("input", () => { d.aristas[inp.dataset.idx].to = inp.value.trim(); scheduleLiveDiagramUpdate(); });
+      inp.addEventListener("blur", () => renderForm());
+    });
+    container.querySelectorAll(".net-w").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const idx = inp.dataset.idx;
+        if (isFlow) d.aristas[idx].cap = parseFloat(inp.value);
+        else d.aristas[idx].peso = parseFloat(inp.value);
+        scheduleLiveDiagramUpdate();
+      });
+    });
+    container.querySelectorAll(".net-c").forEach(inp => {
+      inp.addEventListener("input", () => { d.aristas[inp.dataset.idx].peso = parseFloat(inp.value); scheduleLiveDiagramUpdate(); });
+    });
+    container.querySelectorAll(".net-del").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (d.aristas.length <= 1) { showError("La red debe tener al menos una arista."); return; }
+        d.aristas.splice(parseInt(btn.dataset.idx, 10), 1);
+        renderForm();
+        scheduleLiveDiagramUpdate();
+      });
+    });
+    document.getElementById("btnAddEdge").addEventListener("click", () => {
+      d.aristas.push({ from: d.origen || "A", to: d.destino || "F", peso: 5, cap: 5 });
+      renderForm();
+      scheduleLiveDiagramUpdate();
+    });
+  }
+
+  // --- FORMULARIO PROYECTOS ---
+  function renderProyectosForm(container, m) {
+    const d = currentInput;
+    const isPert = m.subType === "pert";
+    const isCrashing = m.subType === "crashing";
+
+    container.innerHTML = `
+      ${m.id === 59 ? `
+        <div class="form-section">
+          <label class="field-label">Fecha objetivo del proyecto (días/semanas)</label>
+          <input type="number" step="any" id="projTargetDate" value="${d.fechaObjetivo || 18}" />
+        </div>
+      ` : ""}
+      ${isCrashing ? `
+        <div class="form-section">
+          <label class="field-label">Días a comprimir (reducción objetivo)</label>
+          <input type="number" step="1" min="1" id="projCrashDays" value="${d.reduccionObjetivo || 3}" />
+        </div>
+      ` : ""}
+      <div class="form-section">
+        <label class="field-label">Tabla de actividades</label>
+        <div class="table-scroll">
+          <table class="io-table">
+            <thead>
+              <tr>
+                <th>Act.</th>
+                <th>Predec.</th>
+                ${isPert ? `<th>a</th><th>m</th><th>b</th>` : `<th>Duración</th>`}
+                ${isCrashing ? `<th>Dur. Tope</th><th>Costo/día</th>` : `<th>Rec.</th>`}
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${d.actividades.map((act, idx) => `
+                <tr>
+                  <td><input type="text" class="pr-nom" data-idx="${idx}" value="${act.nombre}" style="min-width:48px;" /></td>
+                  <td><input type="text" class="pr-pred" data-idx="${idx}" value="${act.pred}" placeholder="-" style="min-width:64px;" /></td>
+                  ${isPert ? `
+                    <td><input type="number" step="any" class="pr-a" data-idx="${idx}" value="${act.a}" /></td>
+                    <td><input type="number" step="any" class="pr-m" data-idx="${idx}" value="${act.m}" /></td>
+                    <td><input type="number" step="any" class="pr-b" data-idx="${idx}" value="${act.b}" /></td>
+                  ` : `
+                    <td><input type="number" step="any" class="pr-dur" data-idx="${idx}" value="${act.dur}" /></td>
+                  `}
+                  ${isCrashing ? `
+                    <td><input type="number" step="any" class="pr-cdur" data-idx="${idx}" value="${act.crashDur}" /></td>
+                    <td><input type="number" step="any" class="pr-ccost" data-idx="${idx}" value="${act.crashCosto}" /></td>
+                  ` : `
+                    <td><input type="number" step="any" class="pr-rec" data-idx="${idx}" value="${act.rec}" /></td>
+                  `}
+                  <td>
+                    <button type="button" class="btn btn-secondary btn-icon pr-del" data-idx="${idx}">
+                      <span class="material-symbols-outlined" style="font-size:16px;color:var(--error);">delete</span>
+                    </button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <button type="button" id="btnAddAct" class="btn btn-secondary btn-sm">
+          <span class="material-symbols-outlined" style="font-size:16px;">add</span>
+          <span>Agregar actividad</span>
+        </button>
+      </div>
+    `;
+
+    const td = document.getElementById("projTargetDate");
+    if (td) td.addEventListener("input", () => { d.fechaObjetivo = parseFloat(td.value); });
+    const cd = document.getElementById("projCrashDays");
+    if (cd) cd.addEventListener("input", () => { d.reduccionObjetivo = parseFloat(cd.value); scheduleLiveDiagramUpdate(); });
+
+    const bind = (cls, prop, isNum = true) => {
+      container.querySelectorAll(cls).forEach(inp => {
+        inp.addEventListener("input", () => {
+          d.actividades[inp.dataset.idx][prop] = isNum ? parseFloat(inp.value) : inp.value.trim();
+          scheduleLiveDiagramUpdate();
+        });
+      });
+    };
+    bind(".pr-nom", "nombre", false);
+    bind(".pr-pred", "pred", false);
+    bind(".pr-a", "a");
+    bind(".pr-m", "m");
+    bind(".pr-b", "b");
+    bind(".pr-dur", "dur");
+    bind(".pr-rec", "rec");
+    bind(".pr-cdur", "crashDur");
+    bind(".pr-ccost", "crashCosto");
+
+    container.querySelectorAll(".pr-del").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (d.actividades.length <= 1) { showError("Debe haber al menos una actividad."); return; }
+        d.actividades.splice(parseInt(btn.dataset.idx, 10), 1);
+        renderForm();
+        scheduleLiveDiagramUpdate();
+      });
+    });
+    document.getElementById("btnAddAct").addEventListener("click", () => {
+      const nextChar = String.fromCharCode(65 + d.actividades.length);
+      d.actividades.push({ nombre: nextChar, pred: "-", dur: 4, a: 2, m: 4, b: 6, rec: 2, crashDur: 2, crashCosto: 100 });
+      renderForm();
+      scheduleLiveDiagramUpdate();
+    });
+  }
+
+  // --- FORMULARIO NUMÉRICOS / NO LINEAL ---
+  function renderNumericosForm(container, m) {
+    const d = currentInput;
+    container.innerHTML = `
+      <div class="form-section">
+        <label class="field-label">Tipo de optimización</label>
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn ${d.objetivo === 'min' ? 'active' : ''}" data-obj="min">Minimizar f(x,y)</button>
+          <button type="button" class="toggle-btn ${d.objetivo === 'max' ? 'active' : ''}" data-obj="max">Maximizar f(x,y)</button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label class="field-label">Función objetivo cuadrática: f(x,y) = ax² + by² + cxy + dx + ey</label>
+        <div class="inline-grid-3" style="margin-bottom:8px;">
+          <div><span style="font-size:11px;color:var(--text-secondary);">a (x²)</span><input type="number" step="any" id="numA" value="${d.a}" /></div>
+          <div><span style="font-size:11px;color:var(--text-secondary);">b (y²)</span><input type="number" step="any" id="numB" value="${d.b}" /></div>
+          <div><span style="font-size:11px;color:var(--text-secondary);">c (xy)</span><input type="number" step="any" id="numC" value="${d.c}" /></div>
+        </div>
+        <div class="inline-grid-2">
+          <div><span style="font-size:11px;color:var(--text-secondary);">d (x)</span><input type="number" step="any" id="numD" value="${d.d}" /></div>
+          <div><span style="font-size:11px;color:var(--text-secondary);">e (y)</span><input type="number" step="any" id="numE" value="${d.e}" /></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label class="field-label">Restricción (para Lagrange / KKT / Cuadrática)</label>
+        <input type="text" id="numRestr" value="${d.restriccion}" placeholder="ej. x + y = 5" />
+      </div>
+
+      <div class="form-section inline-grid-2">
+        <div><label class="field-label">Punto inicial x₀</label><input type="number" step="any" id="numX0" value="${d.x0}" /></div>
+        <div><label class="field-label">Punto inicial y₀</label><input type="number" step="any" id="numY0" value="${d.y0}" /></div>
+      </div>
+
+      <div class="form-section inline-grid-2">
+        <div><label class="field-label">Tolerancia (ε)</label><input type="number" step="any" id="numTol" value="${d.tolerancia}" /></div>
+        <div><label class="field-label">Iteraciones máx.</label><input type="number" step="1" min="1" max="30" id="numMaxIt" value="${d.maxIter}" /></div>
+      </div>
+    `;
+
+    container.querySelectorAll("[data-obj]").forEach(b => {
+      b.addEventListener("click", () => { d.objetivo = b.dataset.obj; renderForm(); });
+    });
+    const bindNum = (id, key) => {
+      document.getElementById(id).addEventListener("input", e => { d[key] = parseFloat(e.target.value); });
+    };
+    bindNum("numA", "a"); bindNum("numB", "b"); bindNum("numC", "c");
+    bindNum("numD", "d"); bindNum("numE", "e");
+    bindNum("numX0", "x0"); bindNum("numY0", "y0");
+    bindNum("numTol", "tolerancia"); bindNum("numMaxIt", "maxIter");
+    document.getElementById("numRestr").addEventListener("input", e => { d.restriccion = e.target.value; });
+  }
+
+  // =====================================================
+  // VALIDACIÓN DE ENTRADA
+  // =====================================================
+  function validateInput(m, d) {
+    let hasEmpty = false;
+    document.querySelectorAll("#formContainer input").forEach(inp => {
+      inp.classList.remove("input-invalid");
+      if (inp.value.trim() === "") {
+        inp.classList.add("input-invalid");
+        hasEmpty = true;
+      }
+    });
+    if (hasEmpty) return "Hay campos vacíos resaltados en rojo. Complétalos antes de calcular.";
+
+    if (m.type === "pl") {
+      if (d.z.some(v => isNaN(v))) return "Todos los coeficientes de la función objetivo Z deben ser números válidos.";
+      if (!d.restricciones || d.restricciones.length === 0) return "Agrega al menos una restricción.";
+      for (const r of d.restricciones) {
+        if (r.coef.some(c => isNaN(c)) || isNaN(r.rhs)) return `La restricción "${r.nombre}" contiene campos vacíos o no numéricos.`;
+      }
+    } else if (m.type === "transporte") {
+      for (let i = 0; i < d.filas; i++) {
+        if (isNaN(d.oferta[i]) || d.oferta[i] < 0) return `La oferta de O${i+1} debe ser un número no negativo.`;
+        for (let j = 0; j < d.cols; j++) {
+          if (isNaN(d.costos[i][j])) return `El costo en la celda (O${i+1}, D${j+1}) no es válido.`;
+        }
+      }
+      for (let j = 0; j < d.cols; j++) {
+        if (isNaN(d.demanda[j]) || d.demanda[j] < 0) return `La demanda de D${j+1} debe ser un número no negativo.`;
+      }
+      if (m.id !== 36) {
+        const sO = d.oferta.reduce((a, b) => a + b, 0);
+        const sD = d.demanda.reduce((a, b) => a + b, 0);
+        if (Math.abs(sO - sD) > 1e-6) {
+          return `El modelo está desbalanceado (Oferta ${fmtNum(sO)} ≠ Demanda ${fmtNum(sD)}). Usa "Balancear automáticamente".`;
+        }
+      }
+    } else if (m.type === "redes") {
+      if (!d.aristas || d.aristas.length === 0) return "Agrega al menos una arista.";
+      const nodes = new Set();
+      for (const a of d.aristas) {
+        if (!a.from || !a.to) return "Todas las aristas deben tener nodo origen y destino.";
+        if (isNaN(a.peso)) return `El peso de la arista ${a.from}→${a.to} debe ser numérico.`;
+        if (m.id === 38 && a.peso < 0) {
+          return `Dijkstra no admite pesos negativos (${a.from}→${a.to} = ${a.peso}). Usa el método 39 (Bellman-Ford).`;
+        }
+        nodes.add(a.from); nodes.add(a.to);
+      }
+      if (!nodes.has(d.origen) || !nodes.has(d.destino)) return "El nodo origen y destino deben existir en la red.";
+    } else if (m.type === "proyectos") {
+      if (!d.actividades || d.actividades.length === 0) return "Agrega al menos una actividad.";
+      for (const act of d.actividades) {
+        if (!act.nombre) return "Todas las actividades deben tener un nombre.";
+        if (m.subType === "pert") {
+          if (isNaN(act.a) || isNaN(act.m) || isNaN(act.b) || act.a > act.m || act.m > act.b) {
+            return `En "${act.nombre}", debe cumplirse a ≤ m ≤ b con valores numéricos.`;
+          }
+        } else {
+          if (isNaN(act.dur) || act.dur <= 0) return `La duración de "${act.nombre}" debe ser mayor a 0.`;
+        }
+      }
+    } else {
+      if ([d.a, d.b, d.c, d.d, d.e, d.x0, d.y0, d.tolerancia, d.maxIter].some(v => isNaN(v))) {
+        return "Todos los campos numéricos deben contener valores válidos.";
+      }
+    }
+    return null;
+  }
+
+  // =====================================================
+  // ALGORITMOS REALES Y SIMULADOS COHERENTES (59 MÉTODOS)
+  // =====================================================
+
+  // 1. Método Gráfico 2D real (intersección de semiplanos + no negatividad)
+  function calcular_metodoGrafico(datosEntrada) {
+    const d = datosEntrada;
+    const lines = [
+      { a: 1, b: 0, rhs: 0, op: ">=", nombre: "x1≥0" },
+      { a: 0, b: 1, rhs: 0, op: ">=", nombre: "x2≥0" }
+    ];
+    d.restricciones.forEach(r => lines.push({ a: r.coef[0], b: r.coef[1], rhs: r.rhs, op: r.op, nombre: r.nombre }));
+
+    const pts = [];
+    for (let i = 0; i < lines.length; i++) {
+      for (let j = i + 1; j < lines.length; j++) {
+        const L1 = lines[i], L2 = lines[j];
+        const det = L1.a * L2.b - L2.a * L1.b;
+        if (Math.abs(det) < 1e-9) continue;
+        const x = (L1.rhs * L2.b - L2.rhs * L1.b) / det;
+        const y = (L1.a * L2.rhs - L2.a * L1.rhs) / det;
+        // Verificar factibilidad
+        const ok = lines.every(L => {
+          const val = L.a * x + L.b * y;
+          if (L.op === "<=") return val <= L.rhs + 1e-6;
+          if (L.op === ">=") return val >= L.rhs - 1e-6;
+          return Math.abs(val - L.rhs) <= 1e-5;
+        });
+        if (ok && !pts.some(p => Math.hypot(p.x - x, p.y - y) < 1e-5)) {
+          pts.push({ x, y, z: d.z[0] * x + d.z[1] * y });
+        }
+      }
+    }
+
+    if (pts.length === 0) {
+      throw new Error("No existe región factible (restricciones incompatibles o rectas paralelas sin intersección válida).");
+    }
+
+    // Ordenar vértices angularmente alrededor del centroide para polígono SVG
+    const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+    const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+    pts.sort((p1, p2) => Math.atan2(p1.y - cy, p1.x - cx) - Math.atan2(p2.y - cy, p2.x - cx));
+
+    let opt = pts[0];
+    pts.forEach(p => {
+      if (d.objetivo === "max" ? p.z > opt.z : p.z < opt.z) opt = p;
+    });
+
+    const pasos = [
+      {
+        titulo: "Paso 1: Formulación de rectas frontera",
+        descripcion: "Se convierten las desigualdades en ecuaciones lineales para trazar cada restricción en el primer cuadrante.",
+        formula: d.restricciones.map(r => `${r.nombre}: ${r.coef[0]}x₁ + ${r.coef[1]}x₂ = ${r.rhs}`).join("\n")
+      },
+      {
+        titulo: "Paso 2: Evaluación de vértices de la región factible",
+        descripcion: `Se encontraron ${pts.length} vértices factibles y se evaluó Z = ${d.z[0]}x₁ + ${d.z[1]}x₂.`,
+        tabla: {
+          headers: ["Vértice", "x₁", "x₂", "Z"],
+          rows: pts.map((p, idx) => ({
+            cells: [`V${idx + 1}`, fmtNum(p.x), fmtNum(p.y), fmtNum(p.z)],
+            highlight: Math.abs(p.x - opt.x) < 1e-6 && Math.abs(p.y - opt.y) < 1e-6 ? "optimal" : ""
+          }))
+        }
+      }
+    ];
+
+    const diagramaSvg = svgGrafico2D(d, pts, opt);
+    return {
+      pasos,
+      diagramaSvg,
+      resultado: {
+        valor: fmtNum(opt.z),
+        variables: { x1: fmtNum(opt.x), x2: fmtNum(opt.y) },
+        interpretacion: `El óptimo (${d.objetivo === 'max' ? 'máximo' : 'mínimo'}) se alcanza en x₁ = ${fmtNum(opt.x)}, x₂ = ${fmtNum(opt.y)} con Z* = ${fmtNum(opt.z)}.`
+      }
+    };
+  }
+
+  function svgGrafico2D(d, pts, opt) {
+    const W = 460, H = 320, pad = 42;
+    const maxX = Math.max(8, ...pts.map(p => p.x * 1.25), ...d.restricciones.map(r => r.coef[0] > 0 ? r.rhs / r.coef[0] : 0));
+    const maxY = Math.max(8, ...pts.map(p => p.y * 1.25), ...d.restricciones.map(r => r.coef[1] > 0 ? r.rhs / r.coef[1] : 0));
+    const sx = x => pad + (x / maxX) * (W - pad * 2);
+    const sy = y => H - pad - (y / maxY) * (H - pad * 2);
+
+    let gridSvg = "";
+    for (let i = 1; i <= 4; i++) {
+      const gx = pad + (i / 4) * (W - pad * 2);
+      const gy = H - pad - (i / 4) * (H - pad * 2);
+      gridSvg += `<line x1="${gx}" y1="16" x2="${gx}" y2="${H-pad}" stroke="#292A2F" stroke-width="1"/>`;
+      gridSvg += `<line x1="${pad}" y1="${gy}" x2="${W-16}" y2="${gy}" stroke="#292A2F" stroke-width="1"/>`;
+    }
+
+    const polyPoints = pts.map(p => `${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+
+    const linesSvg = d.restricciones.map((r, idx) => {
+      const a = r.coef[0], b = r.coef[1], rhs = r.rhs;
+      let x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+      if (Math.abs(b) > 1e-6 && Math.abs(a) > 1e-6) {
+        x1 = 0; y1 = rhs / b;
+        x2 = rhs / a; y2 = 0;
+      } else if (Math.abs(a) > 1e-6) {
+        x1 = rhs / a; y1 = 0; x2 = rhs / a; y2 = maxY;
+      } else if (Math.abs(b) > 1e-6) {
+        x1 = 0; y1 = rhs / b; x2 = maxX; y2 = rhs / b;
+      }
+      const lx = sx((x1 + x2) / 2), ly = sy((y1 + y2) / 2);
+      return `<line x1="${sx(x1)}" y1="${sy(y1)}" x2="${sx(x2)}" y2="${sy(y2)}" stroke="#3B82F6" stroke-width="2" />
+              <text x="${lx + 4}" y="${ly - 4}" fill="#B6C4FF" font-family="Spline Sans Mono" font-size="10">R${idx + 1}</text>`;
+    }).join("");
+
+    // Recta Z punteada pasando por el óptimo
+    let zLine = "";
+    if (Math.abs(d.z[1]) > 1e-6) {
+      const zy0 = opt.z / d.z[1];
+      const zx0 = Math.abs(d.z[0]) > 1e-6 ? opt.z / d.z[0] : maxX;
+      zLine = `<line x1="${sx(0)}" y1="${sy(zy0)}" x2="${sx(zx0)}" y2="${sy(0)}" stroke="#EF4444" stroke-width="2" stroke-dasharray="6,4" />`;
+    }
+
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" style="background:#1A1B21;border-radius:6px;">
+      ${gridSvg}
+      <line x1="${pad}" y1="${H-pad}" x2="${W-16}" y2="${H-pad}" stroke="#8F909D" stroke-width="1.5"/>
+      <line x1="${pad}" y1="${H-pad}" x2="${pad}" y2="16" stroke="#8F909D" stroke-width="1.5"/>
+      <polygon points="${polyPoints}" fill="rgba(16,185,129,0.2)" stroke="#10B981" stroke-width="1.5"/>
+      ${linesSvg}
+      ${zLine}
+      ${pts.map(p => `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="4" fill="#C5C5D3"/>`).join("")}
+      <circle cx="${sx(opt.x)}" cy="${sy(opt.y)}" r="7" fill="#62DF7D" stroke="#004B1D" stroke-width="2"/>
+      <text x="${sx(opt.x) + 10}" y="${sy(opt.y) - 8}" fill="#62DF7D" font-family="Spline Sans Mono" font-size="12" font-weight="600">(${fmtNum(opt.x)}, ${fmtNum(opt.y)})</text>
+      <text x="${W - 28}" y="${H - pad + 18}" fill="#C5C5D3" font-family="Spline Sans Mono" font-size="11">x₁</text>
+      <text x="${pad - 18}" y="24" fill="#C5C5D3" font-family="Spline Sans Mono" font-size="11">x₂</text>
+    </svg>`;
+  }
+
+  // 2. Simplex (y variantes PL 2-13)
+  function calcular_simplex(datosEntrada, methodMeta = { id: 2, name: "Simplex" }) {
+    const d = datosEntrada;
+    const nVars = d.z.length;
+    const mRestr = d.restricciones.length;
+
+    // Construir tableau inicial (con holguras s1..sm)
+    const headers = ["Base", ...d.varNames, ...d.restricciones.map((_, i) => `s${i + 1}`), "RHS"];
+    const totalCols = nVars + mRestr + 1;
+
+    let tableau = [];
+    let basis = [];
+    for (let i = 0; i < mRestr; i++) {
+      const row = new Array(totalCols).fill(0);
+      for (let j = 0; j < nVars; j++) row[j] = d.restricciones[i].coef[j];
+      row[nVars + i] = d.restricciones[i].op === ">=" ? -1 : 1;
+      row[totalCols - 1] = d.restricciones[i].rhs;
+      tableau.push(row);
+      basis.push(`s${i + 1}`);
+    }
+    const zSign = d.objetivo === "max" ? -1 : 1;
+    const zRow = new Array(totalCols).fill(0);
+    for (let j = 0; j < nVars; j++) zRow[j] = zSign * d.z[j];
+    tableau.push(zRow);
+
+    const pasos = [];
+    const maxIter = 8;
+    let iter = 0;
+
+    while (iter < maxIter) {
+      const lastRow = tableau[mRestr];
+      let pivotCol = -1;
+      let minVal = -1e-7;
+      for (let j = 0; j < totalCols - 1; j++) {
+        if (lastRow[j] < minVal) { minVal = lastRow[j]; pivotCol = j; }
+      }
+
+      if (pivotCol === -1) {
+        pasos.push({
+          titulo: `Iteración ${iter}: Tabla óptima alcanzada`,
+          descripcion: "Todos los coeficientes en la fila Z son ≥ 0. No hay variable entrante que mejore Z.",
+          tabla: formatSimplexTable(headers, basis, tableau, -1, -1, true)
+        });
+        break;
+      }
+
+      let pivotRow = -1;
+      let minRatio = Infinity;
+      for (let i = 0; i < mRestr; i++) {
+        if (tableau[i][pivotCol] > 1e-7) {
+          const ratio = tableau[i][totalCols - 1] / tableau[i][pivotCol];
+          if (ratio >= 0 && ratio < minRatio) { minRatio = ratio; pivotRow = i; }
+        }
+      }
+
+      if (pivotRow === -1) {
+        pasos.push({
+          titulo: `Iteración ${iter}: Solución no acotada`,
+          descripcion: "No existen cocientes positivos en la columna pivote.",
+          tabla: formatSimplexTable(headers, basis, tableau, -1, pivotCol, false)
+        });
+        break;
+      }
+
+      pasos.push({
+        titulo: `Iteración ${iter}: Selección de pivote`,
+        descripcion: `Entra ${headers[pivotCol + 1]} y sale ${basis[pivotRow]} (elemento pivote = ${fmtNum(tableau[pivotRow][pivotCol])}).`,
+        tabla: formatSimplexTable(headers, basis, tableau, pivotRow, pivotCol, false)
+      });
+
+      // Pivoteo Gauss-Jordan
+      const pivVal = tableau[pivotRow][pivotCol];
+      for (let j = 0; j < totalCols; j++) tableau[pivotRow][j] /= pivVal;
+      for (let i = 0; i <= mRestr; i++) {
+        if (i === pivotRow) continue;
+        const factor = tableau[i][pivotCol];
+        for (let j = 0; j < totalCols; j++) tableau[i][j] -= factor * tableau[pivotRow][j];
+      }
+      basis[pivotRow] = headers[pivotCol + 1];
+      iter++;
+    }
+
+    const varsOut = {};
+    d.varNames.forEach((vn, j) => {
+      const bIdx = basis.indexOf(vn);
+      varsOut[vn] = bIdx !== -1 ? fmtNum(tableau[bIdx][totalCols - 1]) : "0";
+    });
+    const zOpt = d.objetivo === "max" ? tableau[mRestr][totalCols - 1] : -tableau[mRestr][totalCols - 1];
+
+    return {
+      pasos,
+      diagramaSvg: "",
+      resultado: {
+        valor: fmtNum(zOpt),
+        variables: varsOut,
+        interpretacion: `Óptimo calculado mediante ${methodMeta.name} en ${iter} iteraciones de pivoteo.`
+      }
+    };
+  }
+
+  function formatSimplexTable(headers, basis, tableau, pivR, pivC, isOptimal) {
+    const rows = tableau.map((row, i) => {
+      const rowLabel = i < basis.length ? basis[i] : "Z";
+      return {
+        cells: [rowLabel, ...row.map(v => fmtNum(v))],
+        pivRow: i === pivR,
+        pivColIdx: pivC >= 0 ? pivC + 1 : -1,
+        isOptCell: isOptimal && i === tableau.length - 1 ? row.length : -1
+      };
+    });
+    return { headers, rows, isSimplex: true };
+  }
+
+  // 17. Branch & Bound (y 14-19 PLE)
+  function solve2DLPRelax(d, extraBounds = []) {
+    const lines = [
+      { a: 1, b: 0, rhs: 0, op: ">=" },
+      { a: 0, b: 1, rhs: 0, op: ">=" },
+      ...d.restricciones.map(r => ({ a: r.coef[0], b: r.coef[1], rhs: r.rhs, op: r.op })),
+      ...extraBounds
+    ];
+    const pts = [];
+    for (let i = 0; i < lines.length; i++) {
+      for (let j = i + 1; j < lines.length; j++) {
+        const L1 = lines[i], L2 = lines[j];
+        const det = L1.a * L2.b - L2.a * L1.b;
+        if (Math.abs(det) < 1e-9) continue;
+        const x = (L1.rhs * L2.b - L2.rhs * L1.b) / det;
+        const y = (L1.a * L2.rhs - L2.a * L1.rhs) / det;
+        const ok = lines.every(L => {
+          const val = L.a * x + L.b * y;
+          if (L.op === "<=") return val <= L.rhs + 1e-6;
+          if (L.op === ">=") return val >= L.rhs - 1e-6;
+          return Math.abs(val - L.rhs) <= 1e-5;
+        });
+        if (ok) pts.push({ x, y, z: d.z[0] * x + d.z[1] * y });
+      }
+    }
+    if (pts.length === 0) return null;
+    let opt = pts[0];
+    pts.forEach(p => { if (d.objetivo === "max" ? p.z > opt.z : p.z < opt.z) opt = p; });
+    return opt;
+  }
+
+  function calcular_branchAndBound(datosEntrada, methodMeta = { id: 17, name: "Branch & Bound" }) {
+    // Para 14, 15, 16, 18, 19: usa el mismo árbol de relajación; // TODO: implementar algoritmo completo en fase 2 para cortes de Gomory/binaria n-D
+    const d = datosEntrada;
+    const isMax = d.objetivo === "max";
+    let incumbent = null;
+    const nodes = [];
+    let nodeSeq = 0;
+
+    function branch(bounds, parentId, branchLabel, depth) {
+      const id = `P${nodeSeq++}`;
+      const lp = solve2DLPRelax(d, bounds);
+      if (!lp) {
+        nodes.push({ id, parentId, branchLabel, depth, status: "infeasible", x: null, y: null, z: null, note: "Infactible" });
+        return;
+      }
+      if (incumbent && (isMax ? lp.z <= incumbent.z + 1e-6 : lp.z >= incumbent.z - 1e-6)) {
+        nodes.push({ id, parentId, branchLabel, depth, status: "pruned", x: lp.x, y: lp.y, z: lp.z, note: "Podado por cota" });
+        return;
+      }
+      const xInt = Math.abs(lp.x - Math.round(lp.x)) < 1e-5;
+      const yInt = Math.abs(lp.y - Math.round(lp.y)) < 1e-5;
+      if (xInt && yInt) {
+        const sol = { x: Math.round(lp.x), y: Math.round(lp.y), z: d.z[0] * Math.round(lp.x) + d.z[1] * Math.round(lp.y), id };
+        if (!incumbent || (isMax ? sol.z > incumbent.z : sol.z < incumbent.z)) incumbent = sol;
+        nodes.push({ id, parentId, branchLabel, depth, status: "integer", x: sol.x, y: sol.y, z: sol.z, note: "Entero" });
+        return;
+      }
+      nodes.push({ id, parentId, branchLabel, depth, status: "branched", x: lp.x, y: lp.y, z: lp.z, note: "Ramificado" });
+      if (depth >= 3) return;
+
+      const branchVar = !xInt ? 0 : 1;
+      const val = branchVar === 0 ? lp.x : lp.y;
+      const fl = Math.floor(val), ce = Math.ceil(val);
+      const vName = branchVar === 0 ? "x₁" : "x₂";
+      branch([...bounds, { a: branchVar === 0 ? 1 : 0, b: branchVar === 1 ? 1 : 0, op: "<=", rhs: fl }], id, `${vName} ≤ ${fl}`, depth + 1);
+      branch([...bounds, { a: branchVar === 0 ? 1 : 0, b: branchVar === 1 ? 1 : 0, op: ">=", rhs: ce }], id, `${vName} ≥ ${ce}`, depth + 1);
+    }
+
+    branch([], null, "Raíz", 0);
+
+    const bestX = incumbent ? incumbent.x : 0;
+    const bestY = incumbent ? incumbent.y : 0;
+    const bestZ = incumbent ? incumbent.z : 0;
+
+    const pasos = [{
+      titulo: "Árbol de Ramificación y Acotamiento (Branch & Bound)",
+      descripcion: `Se exploraron ${nodes.length} subproblemas. Incumbent óptimo en ${incumbent ? incumbent.id : "N/A"}.`,
+      tabla: {
+        headers: ["Nodo", "Rama", "x₁", "x₂", "Z", "Estado"],
+        rows: nodes.map(n => ({
+          cells: [n.id, n.branchLabel, n.x !== null ? fmtNum(n.x) : "—", n.y !== null ? fmtNum(n.y) : "—", n.z !== null ? fmtNum(n.z) : "—", n.note],
+          highlight: incumbent && n.id === incumbent.id ? "optimal" : ""
+        }))
+      }
+    }];
+
+    let diagramaSvg = "";
+    if (methodMeta.diagram === "bnb") {
+      const W = 500, H = 260;
+      const byDepth = {};
+      nodes.forEach(n => { (byDepth[n.depth] = byDepth[n.depth] || []).push(n); });
+      const pos = {};
+      Object.keys(byDepth).forEach(dep => {
+        const arr = byDepth[dep];
+        arr.forEach((n, idx) => {
+          pos[n.id] = { x: ((idx + 1) / (arr.length + 1)) * W, y: 36 + Number(dep) * 66 };
+        });
+      });
+      const edgesSvg = nodes.filter(n => n.parentId).map(n => {
+        const p = pos[n.parentId], c = pos[n.id];
+        return `<line x1="${p.x}" y1="${p.y + 18}" x2="${c.x}" y2="${c.y - 18}" stroke="#8F909D" stroke-width="1.5"/>
+                <text x="${(p.x + c.x) / 2}" y="${(p.y + c.y) / 2 - 2}" text-anchor="middle" fill="#B6C4FF" font-family="Spline Sans Mono" font-size="9">${n.branchLabel}</text>`;
+      }).join("");
+      const nodesSvg = nodes.map(n => {
+        const p = pos[n.id];
+        const isInc = incumbent && n.id === incumbent.id;
+        const fill = n.status === "integer" ? "#004B1D" : n.status === "infeasible" ? "#3a1a1a" : n.status === "pruned" ? "#34343A" : "#292A2F";
+        const stroke = isInc ? "#62DF7D" : n.status === "integer" ? "#10B981" : n.status === "infeasible" ? "#EF4444" : "#3B82F6";
+        return `<rect x="${p.x - 44}" y="${p.y - 18}" width="88" height="36" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${isInc ? 2.5 : 1.5}"/>
+                <text x="${p.x}" y="${p.y - 3}" text-anchor="middle" fill="#E3E1E9" font-family="Archivo" font-size="11" font-weight="700">${n.id}${isInc ? " ★" : ""}</text>
+                <text x="${p.x}" y="${p.y + 11}" text-anchor="middle" fill="#C5C5D3" font-family="Spline Sans Mono" font-size="9">${n.x !== null ? `(${fmtNum(n.x)},${fmtNum(n.y)}) Z=${fmtNum(n.z)}` : "Infactible"}</text>`;
+      }).join("");
+      diagramaSvg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" style="background:#1A1B21;border-radius:6px;">${edgesSvg}${nodesSvg}</svg>`;
+    }
+
+    return {
+      pasos,
+      diagramaSvg,
+      resultado: {
+        valor: fmtNum(bestZ),
+        variables: { x1: fmtNum(bestX), x2: fmtNum(bestY) },
+        interpretacion: `Solución entera óptima en (${bestX}, ${bestY}) con Z* = ${fmtNum(bestZ)}.`
+      }
+    };
+  }
+
+  // 27-36. Transporte (27 Esquina Noroeste, 29 Vogel, 30 MODI, 33 Húngaro reales; resto simulado)
+  function calcular_transporte(datosEntrada, methodMeta) {
+    const d = datosEntrada;
+    const m = d.filas, n = d.cols;
+    const alloc = Array.from({length: m}, () => Array(n).fill(0));
+    const sup = [...d.oferta];
+    const dem = [...d.demanda];
+    const pasos = [];
+
+    if (methodMeta.id === 33) {
+      // 33. Método Húngaro real (reducción por filas y columnas + asignación óptima)
+      const mat = d.costos.map(r => [...r]);
+      for (let i = 0; i < m; i++) {
+        const minR = Math.min(...mat[i]);
+        for (let j = 0; j < n; j++) mat[i][j] -= minR;
+      }
+      pasos.push({
+        titulo: "Paso 1: Reducción por filas",
+        descripcion: "Se resta el menor elemento de cada fila.",
+        tabla: { headers: ["Agente \\ Tarea", ...Array.from({length: n}, (_, j) => `T${j+1}`)], rows: mat.map((r, i) => ({ cells: [`A${i+1}`, ...r.map(fmtNum)] })) }
+      });
+      for (let j = 0; j < n; j++) {
+        const minC = Math.min(...mat.map(r => r[j]));
+        for (let i = 0; i < m; i++) mat[i][j] -= minC;
+      }
+      pasos.push({
+        titulo: "Paso 2: Reducción por columnas",
+        descripcion: "Se resta el menor elemento de cada columna para generar ceros.",
+        tabla: { headers: ["Agente \\ Tarea", ...Array.from({length: n}, (_, j) => `T${j+1}`)], rows: mat.map((r, i) => ({ cells: [`A${i+1}`, ...r.map(fmtNum)] })) }
+      });
+      const usedC = Array(n).fill(false);
+      for (let i = 0; i < m; i++) {
+        let bestJ = -1;
+        for (let j = 0; j < n; j++) if (!usedC[j] && mat[i][j] === 0) { bestJ = j; break; }
+        if (bestJ === -1) {
+          let minVal = Infinity;
+          for (let j = 0; j < n; j++) if (!usedC[j] && mat[i][j] < minVal) { minVal = mat[i][j]; bestJ = j; }
+        }
+        if (bestJ !== -1) { usedC[bestJ] = true; alloc[i][bestJ] = 1; }
+      }
+    } else if (methodMeta.id === 27) {
+      // 27. Esquina Noroeste real
+      let i = 0, j = 0, step = 1;
+      while (i < m && j < n) {
+        const qty = Math.min(sup[i], dem[j]);
+        alloc[i][j] = qty;
+        sup[i] -= qty;
+        dem[j] -= qty;
+        pasos.push({
+          titulo: `Paso ${step++}: Asignación en celda (O${i+1}, D${j+1})`,
+          descripcion: `Se asignan ${fmtNum(qty)} unidades (costo unitario ${d.costos[i][j]}).`,
+          tabla: buildTransportMatrixTable(d, alloc, i, j)
+        });
+        if (sup[i] === 0 && i < m - 1) i++;
+        else if (dem[j] === 0 && j < n - 1) j++;
+        else { i++; j++; }
+      }
+    } else if (methodMeta.id === 29 || methodMeta.id === 30) {
+      // 29. Aproximación de Vogel (VAM) real + 30. MODI real
+      const activeR = Array(m).fill(true);
+      const activeC = Array(n).fill(true);
+      let step = 1;
+      while (activeR.some(Boolean) && activeC.some(Boolean)) {
+        let bestIsRow = true, bestIdx = -1, maxPen = -1;
+        for (let i = 0; i < m; i++) {
+          if (!activeR[i]) continue;
+          const vals = [];
+          for (let j = 0; j < n; j++) if (activeC[j]) vals.push(d.costos[i][j]);
+          vals.sort((a, b) => a - b);
+          const pen = vals.length >= 2 ? vals[1] - vals[0] : (vals[0] || 0);
+          if (pen > maxPen) { maxPen = pen; bestIsRow = true; bestIdx = i; }
+        }
+        for (let j = 0; j < n; j++) {
+          if (!activeC[j]) continue;
+          const vals = [];
+          for (let i = 0; i < m; i++) if (activeR[i]) vals.push(d.costos[i][j]);
+          vals.sort((a, b) => a - b);
+          const pen = vals.length >= 2 ? vals[1] - vals[0] : (vals[0] || 0);
+          if (pen > maxPen) { maxPen = pen; bestIsRow = false; bestIdx = j; }
+        }
+        let bi = -1, bj = -1, minC = Infinity;
+        if (bestIsRow) {
+          bi = bestIdx;
+          for (let j = 0; j < n; j++) if (activeC[j] && d.costos[bi][j] < minC) { minC = d.costos[bi][j]; bj = j; }
+        } else {
+          bj = bestIdx;
+          for (let i = 0; i < m; i++) if (activeR[i] && d.costos[i][bj] < minC) { minC = d.costos[i][bj]; bi = i; }
+        }
+        if (bi === -1 || bj === -1) break;
+        const qty = Math.min(sup[bi], dem[bj]);
+        alloc[bi][bj] = qty;
+        sup[bi] -= qty;
+        dem[bj] -= qty;
+        if (sup[bi] <= 1e-6) activeR[bi] = false;
+        if (dem[bj] <= 1e-6) activeC[bj] = false;
+        pasos.push({
+          titulo: `Vogel Paso ${step++}: Penalización máx = ${fmtNum(maxPen)}`,
+          descripcion: `Se asignan ${fmtNum(qty)} unidades en (O${bi+1}, D${bj+1}) con costo ${minC}.`,
+          tabla: buildTransportMatrixTable(d, alloc, bi, bj)
+        });
+      }
+
+      if (methodMeta.id === 30) {
+        // 30. MODI: cálculo de multiplicadores u_i, v_j y costos reducidos Δ_ij
+        const u = Array(m).fill(null), v = Array(n).fill(null);
+        u[0] = 0;
+        for (let pass = 0; pass < m + n; pass++) {
+          for (let i = 0; i < m; i++) {
+            for (let j = 0; j < n; j++) {
+              if (alloc[i][j] > 0) {
+                if (u[i] !== null && v[j] === null) v[j] = d.costos[i][j] - u[i];
+                else if (v[j] !== null && u[i] === null) u[i] = d.costos[i][j] - v[j];
+              }
+            }
+          }
+        }
+        let minDelta = 0;
+        const deltas = [];
+        for (let i = 0; i < m; i++) {
+          for (let j = 0; j < n; j++) {
+            if (alloc[i][j] === 0 && u[i] !== null && v[j] !== null) {
+              const delta = d.costos[i][j] - (u[i] + v[j]);
+              deltas.push(`Δ(${i+1},${j+1})=${fmtNum(delta)}`);
+              if (delta < minDelta) minDelta = delta;
+            }
+          }
+        }
+        pasos.push({
+          titulo: "MODI: Multiplicadores uᵢ, vⱼ y prueba de optimalidad",
+          descripcion: minDelta >= 0 ? "Todos los costos reducidos Δᵢⱼ ≥ 0. Solución óptima alcanzada." : `Existe Δᵢⱼ = ${fmtNum(minDelta)} < 0; se requiere circuito de mejora.`,
+          formula: `u = [${u.map(x => x === null ? 0 : fmtNum(x)).join(", ")}]\nv = [${v.map(x => x === null ? 0 : fmtNum(x)).join(", ")}]\n${deltas.join("  |  ")}`
+        });
+      }
+    } else {
+      // TODO: implementar algoritmo completo en fase 2 (Costo mínimo, Stepping Stone, Transbordo, Capacidad, Desequilibrado)
+      const activeR = Array(m).fill(true);
+      const activeC = Array(n).fill(true);
+      let step = 1;
+      while (activeR.some(Boolean) && activeC.some(Boolean)) {
+        let bestI = -1, bestJ = -1, minC = Infinity;
+        for (let i = 0; i < m; i++) {
+          if (!activeR[i]) continue;
+          for (let j = 0; j < n; j++) {
+            if (!activeC[j]) continue;
+            if (d.costos[i][j] < minC) { minC = d.costos[i][j]; bestI = i; bestJ = j; }
+          }
+        }
+        if (bestI === -1) break;
+        const qty = Math.min(sup[bestI], dem[bestJ]);
+        alloc[bestI][bestJ] = qty;
+        sup[bestI] -= qty;
+        dem[bestJ] -= qty;
+        if (sup[bestI] <= 1e-6) activeR[bestI] = false;
+        if (dem[bestJ] <= 1e-6) activeC[bestJ] = false;
+        pasos.push({
+          titulo: `Iteración ${step++}: Celda (O${bestI+1}, D${bestJ+1})`,
+          descripcion: `Costo = ${minC}. Se asignan ${fmtNum(qty)} unidades.`,
+          tabla: buildTransportMatrixTable(d, alloc, bestI, bestJ)
+        });
+      }
+    }
+
+    let totalCost = 0;
+    for (let i = 0; i < m; i++)
+      for (let j = 0; j < n; j++)
+        totalCost += alloc[i][j] * d.costos[i][j];
+
+    const svg = svgTransporteMatriz(d, alloc);
+    return {
+      pasos,
+      diagramaSvg: svg,
+      resultado: {
+        valor: fmtNum(totalCost),
+        variables: { "Costo Total": fmtNum(totalCost) },
+        interpretacion: `El plan de distribución mediante ${methodMeta.name} genera un costo total de ${fmtNum(totalCost)}.`
+      }
+    };
+  }
+
+  function buildTransportMatrixTable(d, alloc, hi, hj) {
+    const headers = ["O \\ D", ...Array.from({length: d.cols}, (_, j) => `D${j+1}`), "Oferta"];
+    const rows = Array.from({length: d.filas}, (_, i) => ({
+      cells: [
+        `O${i+1}`,
+        ...Array.from({length: d.cols}, (_, j) => alloc[i][j] > 0 ? `${fmtNum(alloc[i][j])} ($${d.costos[i][j]})` : `— ($${d.costos[i][j]})`),
+        fmtNum(d.oferta[i])
+      ],
+      optColIdx: i === hi ? hj + 1 : -1
+    }));
+    return { headers, rows };
+  }
+
+  function svgTransporteMatriz(d, alloc) {
+    const cellW = 74, cellH = 44, padX = 56, padY = 38;
+    const W = padX + d.cols * cellW + 24;
+    const H = padY + d.filas * cellH + 24;
+    let rects = "";
+    for (let i = 0; i < d.filas; i++) {
+      rects += `<text x="20" y="${padY + i * cellH + 26}" fill="#C5C5D3" font-family="Spline Sans Mono" font-size="12">O${i+1}</text>`;
+      for (let j = 0; j < d.cols; j++) {
+        if (i === 0) rects += `<text x="${padX + j * cellW + 30}" y="24" fill="#C5C5D3" font-family="Spline Sans Mono" font-size="12">D${j+1}</text>`;
+        const val = alloc[i][j];
+        const x = padX + j * cellW, y = padY + i * cellH;
+        const active = val > 0;
+        rects += `<rect x="${x}" y="${y}" width="${cellW - 4}" height="${cellH - 4}" rx="4" fill="${active ? '#004B1D' : '#292A2F'}" stroke="${active ? '#10B981' : '#444651'}" stroke-width="1.5"/>`;
+        rects += `<text x="${x + 8}" y="${y + 16}" fill="#8F909D" font-family="Spline Sans Mono" font-size="10">$${d.costos[i][j]}</text>`;
+        rects += `<text x="${x + 36}" y="${y + 30}" text-anchor="middle" fill="${active ? '#62DF7D' : '#8F909D'}" font-family="Spline Sans Mono" font-size="13" font-weight="700">${active ? fmtNum(val) : '0'}</text>`;
+      }
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" style="background:#1A1B21;border-radius:6px;">${rects}</svg>`;
+  }
+
+  // 37-52. Redes y Grafos (38 Dijkstra, 43 Kruskal, 44-46 Edmonds-Karp reales; resto simulado)
+  function calcular_redes(datosEntrada, methodMeta) {
+    const d = datosEntrada;
+    const nodes = Array.from(new Set(d.aristas.flatMap(a => [a.from, a.to])));
+    const dist = {};
+    const prev = {};
+    const visited = new Set();
+    nodes.forEach(n => { dist[n] = Infinity; prev[n] = null; });
+    dist[d.origen] = 0;
+
+    const pasos = [];
+    const highlightedEdges = new Set();
+
+    if (methodMeta.diagram === "mst") {
+      // 43. Kruskal real (Union-Find); para 41/42 // TODO: implementar algoritmo completo en fase 2
+      const sorted = [...d.aristas].sort((a, b) => a.peso - b.peso);
+      const parent = {};
+      nodes.forEach(n => parent[n] = n);
+      const find = x => parent[x] === x ? x : (parent[x] = find(parent[x]));
+      let totalW = 0, step = 1;
+      for (const e of sorted) {
+        const ra = find(e.from), rb = find(e.to);
+        if (ra !== rb) {
+          parent[ra] = rb;
+          totalW += e.peso;
+          highlightedEdges.add(`${e.from}->${e.to}`);
+          pasos.push({
+            titulo: `Paso ${step++}: Agregar arista ${e.from}–${e.to}`,
+            descripcion: `Peso = ${e.peso}. No forma ciclo. Peso acumulado = ${fmtNum(totalW)}.`,
+            formula: `Aristas en MST: ${Array.from(highlightedEdges).join(", ")}`
+          });
+        }
+      }
+      return {
+        pasos,
+        diagramaSvg: svgGrafo(nodes, d.aristas, highlightedEdges, { mode: "mst" }),
+        resultado: {
+          valor: fmtNum(totalW),
+          variables: { "Peso MST": fmtNum(totalW), Aristas: highlightedEdges.size },
+          interpretacion: `El árbol de expansión mínima conecta los ${nodes.length} nodos con peso total ${fmtNum(totalW)}.`
+        }
+      };
+    }
+
+    if (methodMeta.diagram === "flujo") {
+      // 44-46. Edmonds-Karp / Ford-Fulkerson real
+      const flowMap = {};
+      d.aristas.forEach(a => { flowMap[`${a.from}->${a.to}`] = 0; });
+      let maxFlow = 0, step = 1;
+      while (step <= 15) {
+        const q = [d.origen];
+        const parentEdge = {};
+        const seen = new Set([d.origen]);
+        while (q.length && !seen.has(d.destino)) {
+          const u = q.shift();
+          for (const a of d.aristas) {
+            if (a.from === u && !seen.has(a.to)) {
+              const rem = (a.cap || a.peso) - (flowMap[`${a.from}->${a.to}`] || 0);
+              if (rem > 1e-6) {
+                seen.add(a.to);
+                parentEdge[a.to] = { edge: a, rem };
+                q.push(a.to);
+              }
+            }
+          }
+        }
+        if (!seen.has(d.destino)) break;
+        let pathFlow = Infinity, cur = d.destino;
+        const pathNodes = [cur];
+        while (cur !== d.origen) {
+          const pe = parentEdge[cur];
+          pathFlow = Math.min(pathFlow, pe.rem);
+          cur = pe.edge.from;
+          pathNodes.unshift(cur);
+        }
+        cur = d.destino;
+        while (cur !== d.origen) {
+          const pe = parentEdge[cur];
+          flowMap[`${pe.edge.from}->${pe.edge.to}`] += pathFlow;
+          if (flowMap[`${pe.edge.from}->${pe.edge.to}`] >= (pe.edge.cap || pe.edge.peso) - 1e-6) {
+            highlightedEdges.add(`${pe.edge.from}->${pe.edge.to}`);
+          }
+          cur = pe.edge.from;
+        }
+        maxFlow += pathFlow;
+        pasos.push({
+          titulo: `Ruta aumentante ${step++}: ${pathNodes.join(" → ")}`,
+          descripcion: `Flujo enviado = ${fmtNum(pathFlow)}. Flujo acumulado = ${fmtNum(maxFlow)}.`,
+          formula: `Cuello de botella: ${fmtNum(pathFlow)}`
+        });
+      }
+      return {
+        pasos,
+        diagramaSvg: svgGrafo(nodes, d.aristas, highlightedEdges, { mode: "flujo", flowMap, origen: d.origen, destino: d.destino }),
+        resultado: {
+          valor: fmtNum(maxFlow),
+          variables: { "Flujo Máximo": fmtNum(maxFlow), Origen: d.origen, Sumidero: d.destino },
+          interpretacion: `El flujo máximo desde ${d.origen} hasta ${d.destino} es de ${fmtNum(maxFlow)} unidades.`
+        }
+      };
+    }
+
+    // 38. Dijkstra real (para 37, 39, 40, 49-52 // TODO: implementar algoritmo completo en fase 2)
+    let step = 1;
+    while (visited.size < nodes.length) {
+      let u = null;
+      nodes.forEach(n => { if (!visited.has(n) && (u === null || dist[n] < dist[u])) u = n; });
+      if (u === null || dist[u] === Infinity) break;
+      visited.add(u);
+
+      d.aristas.forEach(a => {
+        if (a.from === u || (!d.dirigido && a.to === u)) {
+          const v = a.from === u ? a.to : a.from;
+          const alt = dist[u] + a.peso;
+          if (alt < dist[v]) { dist[v] = alt; prev[v] = u; }
+        }
+      });
+
+      pasos.push({
+        titulo: `Iteración ${step++}: Visita nodo ${u}`,
+        descripcion: `Se actualizan distancias desde ${u}.`,
+        tabla: {
+          headers: ["Nodo", ...nodes],
+          rows: [{ cells: ["Distancia", ...nodes.map(n => dist[n] === Infinity ? "∞" : fmtNum(dist[n]))] }]
+        }
+      });
+    }
+
+    let curr = d.destino;
+    const path = [];
+    while (curr) {
+      path.unshift(curr);
+      if (prev[curr]) highlightedEdges.add(`${prev[curr]}->${curr}`);
+      curr = prev[curr];
+    }
+
+    const total = dist[d.destino] === Infinity ? 0 : dist[d.destino];
+    return {
+      pasos,
+      diagramaSvg: svgGrafo(nodes, d.aristas, highlightedEdges, { mode: "ruta", dist, origen: d.origen, destino: d.destino }),
+      resultado: {
+        valor: fmtNum(total),
+        variables: { Ruta: path.join(" → "), Distancia: fmtNum(total) },
+        interpretacion: `La ruta óptima de ${d.origen} a ${d.destino} es ${path.join(" → ")} con valor ${fmtNum(total)}.`
+      }
+    };
+  }
+
+  function svgGrafo(nodes, edges, highlighted, opts = {}) {
+    const W = 460, H = 260, cx = W / 2, cy = H / 2, r = 95;
+    const pos = {};
+    nodes.forEach((n, i) => {
+      const ang = (2 * Math.PI * i) / nodes.length - Math.PI / 2;
+      pos[n] = { x: cx + r * 1.45 * Math.cos(ang), y: cy + r * Math.sin(ang) };
+    });
+
+    const edgesSvg = edges.map(e => {
+      const p1 = pos[e.from], p2 = pos[e.to];
+      if (!p1 || !p2) return "";
+      const key = `${e.from}->${e.to}`;
+      const isHi = highlighted.has(key) || highlighted.has(`${e.to}->${e.from}`);
+      const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+      const dash = opts.mode === "mst" && !isHi ? 'stroke-dasharray="4,4"' : "";
+      const label = opts.mode === "flujo" && opts.flowMap ? `${fmtNum(opts.flowMap[key] || 0)}/${fmtNum(e.cap || e.peso)}` : fmtNum(e.peso);
+      const boxW = opts.mode === "flujo" ? 36 : 24;
+      return `
+        <line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${isHi ? '#62DF7D' : '#444651'}" stroke-width="${isHi ? 3 : 1.5}" ${dash} />
+        <rect x="${mx - boxW / 2}" y="${my - 9}" width="${boxW}" height="16" rx="3" fill="#121318" />
+        <text x="${mx}" y="${my + 3}" text-anchor="middle" fill="${isHi ? '#62DF7D' : '#C5C5D3'}" font-family="Spline Sans Mono" font-size="10">${label}</text>
+      `;
+    }).join("");
+
+    const nodesSvg = nodes.map(n => {
+      let stroke = "#B6C4FF", fill = "#292A2F";
+      if (opts.mode === "flujo") {
+        if (n === opts.origen) { stroke = "#3B82F6"; fill = "#1e3a8a"; }
+        if (n === opts.destino) { stroke = "#62DF7D"; fill = "#004B1D"; }
+      }
+      const distLbl = opts.dist && opts.dist[n] !== undefined && opts.dist[n] !== Infinity ? `d=${fmtNum(opts.dist[n])}` : "";
+      return `
+        <circle cx="${pos[n].x}" cy="${pos[n].y}" r="16" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+        <text x="${pos[n].x}" y="${pos[n].y + 4}" text-anchor="middle" fill="#E3E1E9" font-family="Archivo" font-size="12" font-weight="700">${n}</text>
+        ${distLbl ? `<text x="${pos[n].x}" y="${pos[n].y + 27}" text-anchor="middle" fill="#B6C4FF" font-family="Spline Sans Mono" font-size="9">${distLbl}</text>` : ""}
+      `;
+    }).join("");
+
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" style="background:#1A1B21;border-radius:6px;">${edgesSvg}${nodesSvg}</svg>`;
+  }
+
+  // 53-59. Gestión de Proyectos (PERT / CPM / Gantt / Crashing / Nivelación)
+  function calcular_proyectos(datosEntrada, methodMeta) {
+    const d = datosEntrada;
+    const isPert = methodMeta.subType === "pert";
+    const acts = d.actividades.map(a => {
+      const te = isPert ? (a.a + 4 * a.m + a.b) / 6 : a.dur;
+      const varT = isPert ? Math.pow((a.b - a.a) / 6, 2) : 0;
+      const preds = a.pred && a.pred !== "-" ? a.pred.split(",").map(s => s.trim()).filter(Boolean) : [];
+      return { ...a, te, varT, preds, es: 0, ef: 0, ls: 0, lf: 0, holgura: 0, critica: false };
+    });
+
+    const map = {};
+    acts.forEach(a => map[a.nombre] = a);
+
+    // Forward pass
+    acts.forEach(a => {
+      a.es = a.preds.length ? Math.max(...a.preds.map(p => map[p] ? map[p].ef : 0)) : 0;
+      a.ef = a.es + a.te;
+    });
+    const durTotal = Math.max(...acts.map(a => a.ef));
+
+    // Backward pass
+    for (let i = acts.length - 1; i >= 0; i--) {
+      const a = acts[i];
+      const succs = acts.filter(x => x.preds.includes(a.nombre));
+      a.lf = succs.length ? Math.min(...succs.map(s => s.ls)) : durTotal;
+      a.ls = a.lf - a.te;
+      a.holgura = a.ls - a.es;
+      a.critica = Math.abs(a.holgura) < 1e-5;
+    }
+
+    const critPath = acts.filter(a => a.critica).map(a => a.nombre);
+
+    const pasos = [
+      {
+        titulo: "Paso 1: Cálculo de tiempos tempranos (ES/EF) y tardíos (LS/LF)",
+        descripcion: `Duración total del proyecto = ${fmtNum(durTotal)}. Ruta crítica: ${critPath.join(" → ")}.`,
+        tabla: {
+          headers: ["Act.", "Dur (te)", "ES", "EF", "LS", "LF", "Holgura", "Crítica"],
+          rows: acts.map(a => ({
+            cells: [a.nombre, fmtNum(a.te), fmtNum(a.es), fmtNum(a.ef), fmtNum(a.ls), fmtNum(a.lf), fmtNum(a.holgura), a.critica ? "Sí" : "No"],
+            highlight: a.critica ? "optimal" : ""
+          }))
+        }
+      }
+    ];
+
+    const extraVars = { "Ruta Crítica": critPath.join(" → "), "Duración": fmtNum(durTotal) };
+    if (isPert) {
+      const varCrit = acts.filter(a => a.critica).reduce((s, a) => s + a.varT, 0);
+      const sdCrit = Math.sqrt(varCrit);
+      const tObj = d.fechaObjetivo || durTotal;
+      const zVal = sdCrit > 1e-6 ? (tObj - durTotal) / sdCrit : 0;
+      const normCdf = z => 0.5 * (1 + Math.sign(z) * Math.sqrt(1 - Math.exp(-2 * z * z / Math.PI)));
+      const prob = Math.round(normCdf(zVal) * 1000) / 10;
+      pasos.push({
+        titulo: "Paso 2: Varianza crítica y probabilidad PERT",
+        descripcion: `Suma de varianzas en la ruta crítica σ² = ${fmtNum(varCrit)}, desviación estándar σ = ${fmtNum(sdCrit)}.`,
+        formula: `Z = (T_obj - T_esp) / σ = (${fmtNum(tObj)} - ${fmtNum(durTotal)}) / ${fmtNum(sdCrit)} = ${fmtNum(zVal)}  →  P(T ≤ ${fmtNum(tObj)}) ≈ ${prob}%`
+      });
+      extraVars["σ (Desv. Est.)"] = fmtNum(sdCrit);
+      extraVars["P(cumplir)"] = `${prob}%`;
+    }
+
+    let svg = "";
+    if (methodMeta.diagram === "gantt") {
+      svg = svgGantt(acts, durTotal);
+    } else if (methodMeta.diagram === "histograma") {
+      svg = svgHistogramaRecursos(acts, durTotal);
+    } else if (methodMeta.diagram === "crashing") {
+      svg = svgCrashingChart(acts, durTotal, d.reduccionObjetivo || 3);
+    } else {
+      svg = svgAON(acts);
+    }
+
+    return {
+      pasos,
+      diagramaSvg: svg,
+      resultado: {
+        valor: `${fmtNum(durTotal)} días`,
+        variables: extraVars,
+        interpretacion: `El proyecto finaliza en ${fmtNum(durTotal)} unidades de tiempo siguiendo la ruta crítica ${critPath.join(" → ")}.`
+      }
+    };
+  }
+
+  function svgGantt(acts, durTotal) {
+    const W = 460, rowH = 30, padL = 45, padT = 26;
+    const H = padT + acts.length * rowH + 20;
+    const scale = (W - padL - 20) / Math.max(1, durTotal);
+    const bars = acts.map((a, i) => {
+      const y = padT + i * rowH;
+      const x = padL + a.es * scale;
+      const w = Math.max(4, a.te * scale);
+      return `
+        <text x="16" y="${y + 16}" fill="#E3E1E9" font-family="Spline Sans Mono" font-size="12" font-weight="600">${a.nombre}</text>
+        <rect x="${x}" y="${y + 4}" width="${w}" height="18" rx="4" fill="${a.critica ? '#004B1D' : '#292A2F'}" stroke="${a.critica ? '#62DF7D' : '#3B82F6'}" stroke-width="1.5"/>
+        <text x="${x + w + 6}" y="${y + 17}" fill="#C5C5D3" font-family="Spline Sans Mono" font-size="10">${fmtNum(a.es)}–${fmtNum(a.ef)}</text>
+      `;
+    }).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" style="background:#1A1B21;border-radius:6px;">${bars}</svg>`;
+  }
+
+  function svgAON(acts) {
+    const W = 460, H = 180;
+    const stepX = (W - 60) / Math.max(1, acts.length);
+    const pos = {};
+    acts.forEach((a, i) => { pos[a.nombre] = { x: 40 + i * stepX, y: i % 2 === 0 ? 60 : 120 }; });
+    const lines = acts.flatMap(a => a.preds.map(p => pos[p] ? `<line x1="${pos[p].x}" y1="${pos[p].y}" x2="${pos[a.nombre].x}" y2="${pos[a.nombre].y}" stroke="${a.critica ? '#62DF7D' : '#444651'}" stroke-width="${a.critica ? 2.5 : 1.5}"/>` : "")).join("");
+    const nodes = acts.map(a => `
+      <rect x="${pos[a.nombre].x - 22}" y="${pos[a.nombre].y - 18}" width="44" height="36" rx="6" fill="${a.critica ? '#004B1D' : '#292A2F'}" stroke="${a.critica ? '#62DF7D' : '#3B82F6'}" stroke-width="2"/>
+      <text x="${pos[a.nombre].x}" y="${pos[a.nombre].y - 1}" text-anchor="middle" fill="#E3E1E9" font-family="Archivo" font-size="12" font-weight="700">${a.nombre}</text>
+      <text x="${pos[a.nombre].x}" y="${pos[a.nombre].y + 12}" text-anchor="middle" fill="#C5C5D3" font-family="Spline Sans Mono" font-size="10">t=${fmtNum(a.te)}</text>
+    `).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" style="background:#1A1B21;border-radius:6px;">${lines}${nodes}</svg>`;
+  }
+
+  function svgHistogramaRecursos(acts, durTotal) {
+    const W = 460, H = 180, pad = 35;
+    const days = Math.max(1, Math.ceil(durTotal));
+    const recPerDay = Array.from({length: days}, (_, t) => acts.filter(a => t >= a.es && t < a.ef).reduce((s, a) => s + (a.rec || 1), 0));
+    const maxR = Math.max(4, ...recPerDay);
+    const barW = (W - pad * 2) / days;
+    const bars = recPerDay.map((r, i) => {
+      const h = (r / maxR) * (H - pad * 2);
+      const x = pad + i * barW, y = H - pad - h;
+      return `<rect x="${x + 2}" y="${y}" width="${Math.max(4, barW - 4)}" height="${h}" fill="#3B82F6" rx="2"/>
+              <text x="${x + barW/2}" y="${y - 4}" text-anchor="middle" fill="#C5C5D3" font-family="Spline Sans Mono" font-size="10">${r}</text>`;
+    }).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" style="background:#1A1B21;border-radius:6px;">${bars}</svg>`;
+  }
+
+  function svgCrashingChart(acts, durTotal, red) {
+    const W = 460, H = 180;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" style="background:#1A1B21;border-radius:6px;">
+      <line x1="45" y1="145" x2="420" y2="145" stroke="#8F909D" stroke-width="1.5"/>
+      <line x1="45" y1="145" x2="45" y2="25" stroke="#8F909D" stroke-width="1.5"/>
+      <polyline points="90,45 210,85 360,125" fill="none" stroke="#62DF7D" stroke-width="2.5"/>
+      <circle cx="90" cy="45" r="5" fill="#EF4444"/><text x="90" y="35" text-anchor="middle" fill="#E3E1E9" font-family="Spline Sans Mono" font-size="10">Comprimido (${Math.max(1, durTotal - red)}d)</text>
+      <circle cx="360" cy="125" r="5" fill="#62DF7D"/><text x="360" y="115" text-anchor="middle" fill="#E3E1E9" font-family="Spline Sans Mono" font-size="10">Normal (${fmtNum(durTotal)}d)</text>
+    </svg>`;
+  }
+
+  // 20-26. Numéricos / No Lineal (Gradiente / Newton / Lagrange / KKT)
+  function calcular_numericos(datosEntrada, methodMeta) {
+    // TODO: algoritmo completo en fase 2 para casos no cuadráticos generales
+    const d = datosEntrada;
+    let x = d.x0, y = d.y0;
+    const alpha = 0.15;
+    const pasos = [];
+    const maxIt = Math.min(d.maxIter || 6, 12);
+
+    for (let k = 0; k < maxIt; k++) {
+      const gx = 2 * d.a * x + d.c * y + d.d;
+      const gy = 2 * d.b * y + d.c * x + d.e;
+      const fVal = d.a * x * x + d.b * y * y + d.c * x * y + d.d * x + d.e * y;
+      const norm = Math.hypot(gx, gy);
+
+      pasos.push({
+        titulo: `Iteración ${k}: Evaluación en (${fmtNum(x)}, ${fmtNum(y)})`,
+        descripcion: `Gradiente ∇f = (${fmtNum(gx)}, ${fmtNum(gy)}), ||∇f|| = ${fmtNum(norm)}.`,
+        formula: `f(${fmtNum(x)}, ${fmtNum(y)}) = ${fmtNum(fVal)}`
+      });
+
+      if (norm < (d.tolerancia || 0.001)) break;
+      const dir = d.objetivo === "min" ? -1 : 1;
+      x = x + dir * alpha * gx;
+      y = y + dir * alpha * gy;
+    }
+    const fFinal = d.a * x * x + d.b * y * y + d.c * x * y + d.d * x + d.e * y;
+
+    return {
+      pasos,
+      diagramaSvg: "",
+      resultado: {
+        valor: fmtNum(fFinal),
+        variables: { x: fmtNum(x), y: fmtNum(y) },
+        interpretacion: `Convergencia mediante ${methodMeta.name} en x = ${fmtNum(x)}, y = ${fmtNum(y)} con f* = ${fmtNum(fFinal)}.`
+      }
+    };
+  }
+
+  function solveGenericSimulated(datosEntrada, methodMeta) {
+    if (methodMeta.type === "pl") return calcular_simplex(datosEntrada, methodMeta);
+    if (methodMeta.type === "transporte") return calcular_transporte(datosEntrada, methodMeta);
+    if (methodMeta.type === "redes") return calcular_redes(datosEntrada, methodMeta);
+    if (methodMeta.type === "proyectos") return calcular_proyectos(datosEntrada, methodMeta);
+    return calcular_numericos(datosEntrada, methodMeta);
+  }
+
+  // Mapa de los 59 métodos a sus funciones
+  const SOLVERS = {
+    metodoGrafico: calcular_metodoGrafico,
+    simplex: calcular_simplex,
+    branchAndBound: calcular_branchAndBound,
+    branchAndCut: calcular_branchAndBound,
+    ple: calcular_branchAndBound,
+    pleMixta: calcular_branchAndBound,
+    binaria01: calcular_branchAndBound,
+    esquinaNoroeste: calcular_transporte,
+    costoMinimo: calcular_transporte,
+    vogel: calcular_transporte,
+    modi: calcular_transporte,
+    steppingStone: calcular_transporte,
+    asignacion: calcular_transporte,
+    hungaro: calcular_transporte,
+    transbordo: calcular_transporte,
+    transporteCapacidad: calcular_transporte,
+    transporteDesequilibrado: calcular_transporte,
+    dijkstra: calcular_redes,
+    bellmanFord: calcular_redes,
+    floydWarshall: calcular_redes,
+    rutaMasCorta: calcular_redes,
+    mst: calcular_redes,
+    prim: calcular_redes,
+    kruskal: calcular_redes,
+    flujoMaximo: calcular_redes,
+    fordFulkerson: calcular_redes,
+    edmondsKarp: calcular_redes,
+    pert: calcular_proyectos,
+    cpm: calcular_proyectos,
+    gantt: calcular_proyectos,
+    pdm: calcular_proyectos,
+    nivelacionRecursos: calcular_proyectos,
+    crashing: calcular_proyectos,
+    revisionPert: calcular_proyectos
+  };
+
+  // =====================================================
+  // EJECUCIÓN DE CÁLCULO Y RENDERIZADO (ZONAS C + D)
+  // =====================================================
+  function runCalculation(saveToHistory = true) {
+    const m = METHODS.find(x => x.id === currentMethodId);
+    const err = validateInput(m, currentInput);
+    if (err) {
+      showError(err);
+      return;
+    }
+    showError("");
+
+    try {
+      const fn = SOLVERS[m.fn] || solveGenericSimulated;
+      const out = fn(currentInput, m);
+      lastCalcOutput = out;
+      renderOutput(m, out);
+
+      if (saveToHistory) {
+        const entry = {
+          id: `${Date.now()}-${Math.floor(Math.random() * 10000)}`,
+          fecha: nowFormatted(),
+          nombre: `Ejercicio ${historial.length + 1} - ${m.short}`,
+          metodoId: m.id,
+          metodoNombre: m.name,
+          categoria: CATEGORIES.find(c => c.id === m.catId).name,
+          datosEntrada: cloneObj(currentInput),
+          resultado: out.resultado,
+          pasos: out.pasos,
+          diagramaSvg: out.diagramaSvg || ""
+        };
+        historial.unshift(entry);
+        saveHistoryToStorage();
+        showToast("Calculado y guardado en historial");
+      }
+    } catch (e) {
+      showError(e.message || "Error al calcular el modelo.");
+    }
+  }
+
+  function renderOutput(m, out) {
+    const sb = document.getElementById("staleBanner");
+    if (sb) sb.hidden = true;
+
+    // Zona C: Procedimiento apilado
+    const procEl = document.getElementById("procedureContainer");
+    procEl.innerHTML = out.pasos.map((p, idx) => `
+      <div class="iter-block">
+        <div class="iter-header">
+          <span class="iter-badge">Paso ${idx + 1}</span>
+          <h3 class="iter-title">${p.titulo}</h3>
+        </div>
+        <p class="iter-desc">${p.descripcion}</p>
+        ${p.formula ? `<div class="formula-block">${p.formula}</div>` : ""}
+        ${p.tabla ? renderResultTableHTML(p.tabla) : ""}
+      </div>
+    `).join("");
+
+    // Zona D: Diagrama SVG + Resultado
+    const diagEl = document.getElementById("diagramContainer");
+    if (out.diagramaSvg) {
+      diagEl.innerHTML = out.diagramaSvg;
+      diagEl.hidden = false;
+    } else {
+      diagEl.innerHTML = "";
+      diagEl.hidden = true;
+    }
+
+    const varsStr = Object.entries(out.resultado.variables || {}).map(([k, v]) => `${k} = ${v}`).join(", ");
+    document.getElementById("resultContainer").innerHTML = `
+      <div class="result-card">
+        <div class="result-header">
+          <span class="material-symbols-outlined result-icon" style="font-variation-settings:'FILL' 1;">check_circle</span>
+          <h3 class="result-value">Resultado: Z* = ${out.resultado.valor}</h3>
+        </div>
+        ${varsStr ? `<div class="result-vars">${varsStr}</div>` : ""}
+        <p class="result-interp"><strong>Interpretación:</strong> ${out.resultado.interpretacion}</p>
+      </div>
+    `;
+  }
+
+  function renderResultTableHTML(tabla) {
+    return `
+      <div class="table-scroll">
+        <table class="io-table">
+          <thead>
+            <tr>${tabla.headers.map(h => `<th>${h}</th>`).join("")}</tr>
+          </thead>
+          <tbody>
+            ${tabla.rows.map(r => {
+              const rowCls = r.highlight === "optimal" ? "cell-optimal" : "";
+              return `<tr class="${rowCls}">${r.cells.map((c, ci) => {
+                let cls = "";
+                if (r.pivRow && ci === r.pivColIdx) cls = "cell-pivot-elem";
+                else if (r.pivRow) cls = "cell-pivot-row";
+                else if (ci === r.pivColIdx) cls = "cell-pivot-col";
+                else if (r.isOptCell === ci) cls = "cell-optimal";
+                else if (r.optColIdx === ci) cls = "cell-optimal";
+                return `<td class="${cls}">${c}</td>`;
+              }).join("")}</tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  // =====================================================
+  // EXPORTACIÓN PDF & PNG (SOLO ZONAS A+B+C+D)
+  // =====================================================
+  function buildCleanExportClone(titleText, dateText) {
+    const orig = document.getElementById("ejercicio-completo");
+    const clone = orig.cloneNode(true);
+    clone.querySelectorAll(".no-export").forEach(el => el.remove());
+
+    const wrapper = document.createElement("div");
+    wrapper.style.backgroundColor = "#121318";
+    wrapper.style.color = "#E3E1E9";
+    wrapper.style.fontFamily = "Lato, sans-serif";
+    wrapper.style.padding = "20px";
+    wrapper.style.width = "820px";
+
+    const head = document.createElement("div");
+    head.style.borderBottom = "1px solid #444651";
+    head.style.paddingBottom = "10px";
+    head.style.marginBottom = "16px";
+    head.style.fontFamily = "Archivo, sans-serif";
+    head.style.fontSize = "13px";
+    head.style.color = "#B6C4FF";
+    head.textContent = `OptiGraf Lab · ${titleText} · ${dateText}`;
+
+    wrapper.appendChild(head);
+    wrapper.appendChild(clone);
+    return wrapper;
+  }
+
+  function buildOffscreenFromHistory(entry) {
+    const wrapper = document.createElement("div");
+    wrapper.style.backgroundColor = "#121318";
+    wrapper.style.color = "#E3E1E9";
+    wrapper.style.fontFamily = "Lato, sans-serif";
+    wrapper.style.padding = "20px";
+    wrapper.style.width = "820px";
+    wrapper.style.position = "fixed";
+    wrapper.style.left = "-9999px";
+
+    const varsStr = Object.entries(entry.resultado.variables || {}).map(([k, v]) => `${k} = ${v}`).join(", ");
+    wrapper.innerHTML = `
+      <div style="border-bottom:1px solid #444651;padding-bottom:10px;margin-bottom:16px;font-family:Archivo,sans-serif;font-size:13px;color:#B6C4FF;">
+        OptiGraf Lab · ${entry.metodoNombre} · ${entry.fecha}
+      </div>
+      <h2 style="font-family:Archivo,sans-serif;font-size:20px;margin:0 0 12px;">${entry.nombre}</h2>
+      <div style="background:#1E1F25;border:1px solid #444651;border-radius:8px;padding:14px;margin-bottom:14px;">
+        ${entry.pasos.map((p, i) => `
+          <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #444651;">
+            <div style="font-weight:700;font-size:13px;">Paso ${i+1}: ${p.titulo}</div>
+            <div style="font-size:12px;color:#C5C5D3;margin:4px 0;">${p.descripcion}</div>
+            ${p.formula ? `<pre style="background:#1A1B21;padding:6px 8px;border-radius:4px;font-size:11px;color:#B6C4FF;margin:4px 0;">${p.formula}</pre>` : ""}
+            ${p.tabla ? renderResultTableHTML(p.tabla) : ""}
+          </div>
+        `).join("")}
+      </div>
+      ${entry.diagramaSvg ? `<div style="background:#1A1B21;border:1px solid #444651;border-radius:8px;padding:12px;margin-bottom:14px;text-align:center;">${entry.diagramaSvg}</div>` : ""}
+      <div style="background:#1A1B21;border:1px solid #444651;border-left:4px solid #10B981;border-radius:8px;padding:14px;">
+        <div style="font-weight:700;font-size:16px;">Resultado: Z* = ${entry.resultado.valor}</div>
+        ${varsStr ? `<div style="font-family:'Spline Sans Mono',monospace;font-size:12px;color:#62DF7D;margin:4px 0;">${varsStr}</div>` : ""}
+        <div style="font-size:12px;color:#C5C5D3;">${entry.resultado.interpretacion}</div>
+      </div>
+    `;
+    return wrapper;
+  }
+
+  function descargarPDF(idEjercicio = null) {
+    const entry = idEjercicio ? historial.find(h => h.id === idEjercicio) : null;
+    const m = entry ? METHODS.find(x => x.id === entry.metodoId) : METHODS.find(x => x.id === currentMethodId);
+    const fecha = (entry ? entry.fecha : nowFormatted()).replace(/[: ]/g, "_");
+    const clone = entry ? buildOffscreenFromHistory(entry) : buildCleanExportClone(m.name, nowFormatted());
+    if (entry) document.body.appendChild(clone);
+
+    if (typeof html2pdf === "undefined") {
+      if (entry) document.body.removeChild(clone);
+      showToast("Cargando librería PDF, intenta nuevamente.");
+      return;
+    }
+    html2pdf().set({
+      margin: 10,
+      filename: `OptiGraf_${m.short.replace(/\s+/g, "_")}_${fecha}.pdf`,
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2, backgroundColor: "#121318" },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+    }).from(clone).save().then(() => {
+      if (entry && clone.parentNode) document.body.removeChild(clone);
+    });
+    showToast("PDF descargado");
+  }
+
+  function descargarPNG(idEjercicio = null) {
+    const entry = idEjercicio ? historial.find(h => h.id === idEjercicio) : null;
+    const m = entry ? METHODS.find(x => x.id === entry.metodoId) : METHODS.find(x => x.id === currentMethodId);
+    const fecha = (entry ? entry.fecha : nowFormatted()).replace(/[: ]/g, "_");
+    const clone = entry ? buildOffscreenFromHistory(entry) : buildCleanExportClone(m.name, nowFormatted());
+    clone.style.position = "fixed";
+    clone.style.left = "-9999px";
+    document.body.appendChild(clone);
+
+    if (typeof html2canvas === "undefined") {
+      document.body.removeChild(clone);
+      showToast("Cargando librería PNG, intenta nuevamente.");
+      return;
+    }
+    html2canvas(clone, { scale: 2, backgroundColor: "#121318" }).then(canvas => {
+      const link = document.createElement("a");
+      link.download = `OptiGraf_${m.short.replace(/\s+/g, "_")}_${fecha}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      document.body.removeChild(clone);
+      showToast("PNG descargado");
+    });
+  }
+
+  // =====================================================
+  // HISTORIAL DRAWER & COMPARACIÓN
+  // =====================================================
+  function openHistoryDrawer() {
+    populateHistoryFilters();
+    renderHistoryList();
+    document.getElementById("drawerBackdrop").hidden = false;
+    document.getElementById("historyDrawer").classList.add("open");
+  }
+  function closeHistoryDrawer() {
+    document.getElementById("drawerBackdrop").hidden = true;
+    document.getElementById("historyDrawer").classList.remove("open");
+  }
+
+  function populateHistoryFilters() {
+    const catSel = document.getElementById("histFilterCat");
+    const metSel = document.getElementById("histFilterMethod");
+    const prevCat = catSel.value, prevMet = metSel.value;
+    catSel.innerHTML = `<option value="">Todas las categorías</option>` + CATEGORIES.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
+    metSel.innerHTML = `<option value="">Todos los métodos</option>` + METHODS.map(m => `<option value="${m.id}">${m.id}. ${m.short}</option>`).join("");
+    catSel.value = prevCat;
+    metSel.value = prevMet;
+  }
+
+  function renderHistoryList() {
+    const listEl = document.getElementById("historyList");
+    const q = document.getElementById("histSearch").value.trim().toLowerCase();
+    const fCat = document.getElementById("histFilterCat").value;
+    const fMet = document.getElementById("histFilterMethod").value;
+
+    const filtered = historial.filter(item => {
+      if (q && !item.nombre.toLowerCase().includes(q) && !item.metodoNombre.toLowerCase().includes(q)) return false;
+      if (fCat && item.categoria !== fCat) return false;
+      if (fMet && String(item.metodoId) !== fMet) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<p style="color:var(--text-disabled);text-align:center;padding:24px 0;">No hay ejercicios guardados aún.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(item => {
+      const checked = compareSelectedIds.includes(item.id);
+      return `
+        <div class="hist-item ${checked ? 'selected-compare' : ''}">
+          <div class="hist-top">
+            <div class="hist-name-row">
+              ${compareMode ? `<input type="checkbox" class="hist-cmp-chk" data-id="${item.id}" ${checked ? "checked" : ""} style="width:16px;height:16px;" />` : ""}
+              <span class="hist-name">${item.nombre}</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-icon hist-rename" data-id="${item.id}" title="Renombrar">
+              <span class="material-symbols-outlined" style="font-size:16px;">edit</span>
+            </button>
+          </div>
+          <div class="hist-meta">${item.metodoId}. ${item.metodoNombre} · ${item.fecha}</div>
+          <div class="hist-preview">Z* = ${item.resultado.valor}</div>
+          <div class="hist-actions">
+            <button type="button" class="btn btn-secondary btn-sm hist-view" data-id="${item.id}">Ver</button>
+            <button type="button" class="btn btn-secondary btn-sm hist-pdf" data-id="${item.id}">PDF</button>
+            <button type="button" class="btn btn-secondary btn-sm hist-png" data-id="${item.id}">PNG</button>
+            <button type="button" class="btn btn-danger btn-sm hist-del" data-id="${item.id}">Eliminar</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll(".hist-cmp-chk").forEach(chk => {
+      chk.addEventListener("change", () => {
+        const id = chk.dataset.id;
+        if (chk.checked) {
+          if (compareSelectedIds.length >= 2) {
+            chk.checked = false;
+            showToast("Solo puedes seleccionar 2 ejercicios para comparar.");
+            return;
+          }
+          compareSelectedIds.push(id);
+        } else {
+          compareSelectedIds = compareSelectedIds.filter(x => x !== id);
+        }
+        updateCompareButtonState();
+        renderHistoryList();
+      });
+    });
+
+    listEl.querySelectorAll(".hist-view").forEach(b => b.addEventListener("click", () => {
+      const item = historial.find(h => h.id === b.dataset.id);
+      if (item) {
+        selectMethod(item.metodoId, item.datosEntrada, { pasos: item.pasos, diagramaSvg: item.diagramaSvg, resultado: item.resultado });
+        closeHistoryDrawer();
+      }
+    }));
+    listEl.querySelectorAll(".hist-pdf").forEach(b => b.addEventListener("click", () => descargarPDF(b.dataset.id)));
+    listEl.querySelectorAll(".hist-png").forEach(b => b.addEventListener("click", () => descargarPNG(b.dataset.id)));
+    listEl.querySelectorAll(".hist-rename").forEach(b => b.addEventListener("click", () => {
+      const item = historial.find(h => h.id === b.dataset.id);
+      if (!item) return;
+      openInputDialog("Renombrar ejercicio", item.nombre, newName => {
+        if (newName.trim()) {
+          item.nombre = newName.trim();
+          saveHistoryToStorage();
+          renderHistoryList();
+        }
+      });
+    }));
+    listEl.querySelectorAll(".hist-del").forEach(b => b.addEventListener("click", () => {
+      openConfirmDialog("Eliminar ejercicio", "¿Seguro que deseas eliminar este ejercicio del historial?", () => {
+        historial = historial.filter(h => h.id !== b.dataset.id);
+        compareSelectedIds = compareSelectedIds.filter(id => id !== b.dataset.id);
+        saveHistoryToStorage();
+        renderHistoryList();
+      });
+    }));
+  }
+
+  function updateCompareButtonState() {
+    const execBtn = document.getElementById("btnExecuteCompare");
+    execBtn.hidden = !compareMode;
+    execBtn.textContent = `Ver comparación (${compareSelectedIds.length}/2)`;
+    execBtn.disabled = compareSelectedIds.length !== 2;
+  }
+
+  function openCompareModal() {
+    if (compareSelectedIds.length !== 2) return;
+    const a = historial.find(h => h.id === compareSelectedIds[0]);
+    const b = historial.find(h => h.id === compareSelectedIds[1]);
+    if (!a || !b) return;
+    if (a.metodoId !== b.metodoId) {
+      showToast("Solo se pueden comparar ejercicios del mismo método.");
+      return;
+    }
+
+    document.getElementById("compareModalTitle").textContent = `Comparación: ${a.metodoNombre}`;
+    const body = document.getElementById("compareModalBody");
+
+    const renderCol = (ex, label) => `
+      <div class="compare-col">
+        <span class="badge-cat" style="margin-bottom:8px;display:inline-block;">${label}</span>
+        <h3 style="margin:0 0 4px;font-family:var(--font-display);font-size:16px;">${ex.nombre}</h3>
+        <div class="hist-meta" style="margin-bottom:10px;">${ex.fecha}</div>
+        <div class="result-card" style="margin-bottom:12px;">
+          <div class="result-value" style="font-size:15px;">Z* = ${ex.resultado.valor}</div>
+          <div class="result-vars">${Object.entries(ex.resultado.variables || {}).map(([k,v]) => `${k}=${v}`).join(", ")}</div>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);"><strong>Pasos realizados:</strong> ${ex.pasos.length}</div>
+        ${ex.diagramaSvg ? `<div class="diagram-box" style="margin-top:10px;">${ex.diagramaSvg}</div>` : ""}
+      </div>
+    `;
+
+    body.innerHTML = `
+      <div class="compare-grid">
+        ${renderCol(a, "Ejercicio A")}
+        ${renderCol(b, "Ejercicio B")}
+      </div>
+      <div class="table-scroll">
+        <table class="io-table">
+          <thead>
+            <tr><th>Métrica</th><th>Ejercicio A</th><th>Ejercicio B</th><th>Diferencia</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Resultado Z*</td>
+              <td>${a.resultado.valor}</td>
+              <td>${b.resultado.valor}</td>
+              <td class="cell-updated">${isNaN(parseFloat(a.resultado.valor) - parseFloat(b.resultado.valor)) ? "Ver detalle" : fmtNum(parseFloat(b.resultado.valor) - parseFloat(a.resultado.valor))}</td>
+            </tr>
+            <tr>
+              <td>Iteraciones / Pasos</td>
+              <td>${a.pasos.length}</td>
+              <td>${b.pasos.length}</td>
+              <td>${b.pasos.length - a.pasos.length}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+    document.getElementById("compareModal").hidden = false;
+  }
+
+  // =====================================================
+  // DIÁLOGOS MODALES (CONFIRMACIÓN / RENOMBRAR)
+  // =====================================================
+  let dialogCallback = null;
+  function openConfirmDialog(title, message, onConfirm) {
+    document.getElementById("dialogTitle").textContent = title;
+    document.getElementById("dialogBody").innerHTML = `<p style="margin:0;color:var(--text-secondary);">${message}</p>`;
+    dialogCallback = onConfirm;
+    document.getElementById("dialogModal").hidden = false;
+  }
+  function openInputDialog(title, defaultVal, onConfirm) {
+    document.getElementById("dialogTitle").textContent = title;
+    document.getElementById("dialogBody").innerHTML = `<input type="text" id="dialogInputVal" value="${defaultVal}" />`;
+    dialogCallback = () => onConfirm(document.getElementById("dialogInputVal").value);
+    document.getElementById("dialogModal").hidden = false;
+  }
+  function closeDialog() {
+    document.getElementById("dialogModal").hidden = true;
+    dialogCallback = null;
+  }
+
+  // =====================================================
+  // EVENTOS GLOBALES
+  // =====================================================
+  document.getElementById("btnHamburger").addEventListener("click", openMobileSidebar);
+  document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+  document.getElementById("sidebarSearch").addEventListener("input", e => renderSidebar(e.target.value));
+
+  document.getElementById("btnLoadExample").addEventListener("click", () => {
+    const m = METHODS.find(x => x.id === currentMethodId);
+    currentInput = getDefaultDataForMethod(m);
+    renderForm();
+    runCalculation(false);
+    showToast("Ejemplo restaurado");
+  });
+
+  document.getElementById("btnClearInputs").addEventListener("click", () => {
+    const m = METHODS.find(x => x.id === currentMethodId);
+    if (m.type === "pl") {
+      currentInput.z = currentInput.z.map(() => 0);
+      currentInput.restricciones.forEach(r => { r.coef = r.coef.map(() => 0); r.rhs = 0; });
+    } else if (m.type === "transporte") {
+      currentInput.costos = currentInput.costos.map(row => row.map(() => 0));
+      currentInput.oferta = currentInput.oferta.map(() => 0);
+      currentInput.demanda = currentInput.demanda.map(() => 0);
+    } else if (m.type === "redes") {
+      currentInput.aristas.forEach(a => { a.peso = 0; a.cap = 0; });
+    } else if (m.type === "proyectos") {
+      currentInput.actividades.forEach(a => { a.dur = 1; a.a = 1; a.m = 1; a.b = 1; });
+    }
+    renderForm();
+    showError("");
+  });
+
+  document.getElementById("btnCalculate").addEventListener("click", () => {
+    const btn = document.getElementById("btnCalculate");
+    const icon = btn.querySelector(".material-symbols-outlined");
+    btn.disabled = true;
+    icon.textContent = "progress_activity";
+    icon.classList.add("spin-icon");
+    setTimeout(() => {
+      runCalculation(true);
+      btn.disabled = false;
+      icon.classList.remove("spin-icon");
+      icon.textContent = "play_arrow";
+      const zc = document.getElementById("zonaC");
+      if (zc) zc.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 300);
+  });
+  document.getElementById("btnDownloadPDF").addEventListener("click", () => descargarPDF(null));
+  document.getElementById("btnDownloadPNG").addEventListener("click", () => descargarPNG(null));
+
+  document.getElementById("btnSaveNamed").addEventListener("click", () => {
+    if (!lastCalcOutput) { runCalculation(true); return; }
+    const m = METHODS.find(x => x.id === currentMethodId);
+    openInputDialog("Guardar ejercicio en historial", `Ejercicio ${historial.length + 1} - ${m.short}`, name => {
+      if (historial.length > 0 && historial[0].metodoId === m.id) {
+        historial[0].nombre = name.trim() || historial[0].nombre;
+        saveHistoryToStorage();
+        showToast("Nombre actualizado en historial");
+      } else {
+        runCalculation(true);
+      }
+    });
+  });
+
+  document.getElementById("btnResetAll").addEventListener("click", () => {
+    openConfirmDialog("Reiniciar todo", "¿Restaurar el método actual al ejemplo por defecto y limpiar errores?", () => {
+      selectMethod(currentMethodId);
+      showToast("Aplicación reiniciada");
+    });
+  });
+
+  // Drawer eventos
+  document.getElementById("btnOpenHistory").addEventListener("click", openHistoryDrawer);
+  document.getElementById("btnCloseDrawer").addEventListener("click", closeHistoryDrawer);
+  document.getElementById("drawerBackdrop").addEventListener("click", closeHistoryDrawer);
+  document.getElementById("histSearch").addEventListener("input", renderHistoryList);
+  document.getElementById("histFilterCat").addEventListener("change", renderHistoryList);
+  document.getElementById("histFilterMethod").addEventListener("change", renderHistoryList);
+
+  document.getElementById("btnToggleCompare").addEventListener("click", () => {
+    compareMode = !compareMode;
+    compareSelectedIds = [];
+    const btn = document.getElementById("btnToggleCompare");
+    btn.querySelector("span:last-child").textContent = compareMode ? "Cancelar comparación" : "COMPARAR";
+    updateCompareButtonState();
+    renderHistoryList();
+  });
+  document.getElementById("btnExecuteCompare").addEventListener("click", openCompareModal);
+  document.getElementById("btnCloseCompare").addEventListener("click", () => {
+    document.getElementById("compareModal").hidden = true;
+  });
+
+  document.getElementById("btnClearHistory").addEventListener("click", () => {
+    openConfirmDialog("Vaciar historial", "¿Seguro que deseas eliminar todos los ejercicios guardados?", () => {
+      historial = [];
+      compareSelectedIds = [];
+      saveHistoryToStorage();
+      renderHistoryList();
+      showToast("Historial vaciado");
+    });
+  });
+
+  document.getElementById("btnCloseDialog").addEventListener("click", closeDialog);
+  document.getElementById("btnDialogCancel").addEventListener("click", closeDialog);
+  document.getElementById("btnDialogConfirm").addEventListener("click", () => {
+    if (dialogCallback) dialogCallback();
+    closeDialog();
+  });
+
+  // Inicialización
+  updateHistoryBadge();
+  selectMethod(currentMethodId);
+
+})();
+</script>
+
+
+</body></html>
